@@ -50,10 +50,10 @@
       z-index: -1;
       inset: 0;
       pointer-events: none;
-      background: url("art/cover-crayon-paper.webp") center / 23rem;
-      filter: grayscale(1) brightness(.53) contrast(4.4);
+      background: url("art/cover-crayon-paper.webp") center / 35rem;
+      filter: grayscale(1) brightness(.52) contrast(8);
       mix-blend-mode: overlay;
-      opacity: .82;
+      opacity: .96;
     }
     a { color: inherit; }
     :focus-visible { outline: 2px solid var(--letter-ink); outline-offset: 4px; }
@@ -186,11 +186,6 @@
       display: block;
       height: auto;
       pointer-events: none;
-    }
-    .cover-glint {
-      top: 14%;
-      right: 17%;
-      width: clamp(1.85rem, 9.5vw, 2.45rem);
     }
     .curl-layer {
       position: absolute;
@@ -418,12 +413,6 @@
       font-weight: 700;
       line-height: 1.32;
     }
-    .visit-details { position: relative; }
-    .visit-sparkles {
-      top: calc(100% + clamp(1rem, 5.5svh, 2.55rem));
-      left: 18%;
-      width: clamp(2.5rem, 12.7vw, 3.15rem);
-    }
     address {
       color: var(--muted);
       font-size: .9rem;
@@ -496,7 +485,6 @@
       .art { width: min(100%, 17rem, 34svh); }
       .tape { margin-bottom: .75rem; }
       .letter-heart { top: 13%; }
-      .visit-sparkles { top: calc(100% + 1.1rem); }
       .letter-copy { margin-top: .7rem; }
       .page-number { margin-top: .55rem; }
     }
@@ -529,7 +517,6 @@
         <span class="stack-leaf"></span><span class="stack-leaf"></span><span class="stack-leaf"></span>
       </div>
       <section class="page cover" id="cover" aria-labelledby="cover-title">
-        <img class="page-mark cover-glint" src="art/cover-glint.webp" width="160" height="141" alt="" aria-hidden="true">
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title"><a class="story-link cover-title-link" href="https://www.hsdch.org/bbs/bbsList/25">영어성경학교</a></h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
@@ -554,7 +541,7 @@
           </div>
           <img class="visit-illustration" src="church-path.webp" width="320" height="320" alt="">
         </div>
-        <div class="visit-details" data-link-zone>
+        <div data-link-zone>
           <address>
             <a class="visit-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">
               <span>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관</span>
@@ -567,7 +554,6 @@
               <span class="link-caption">예배 안내</span>
             </a>
           </p>
-          <img class="page-mark visit-sparkles" src="art/visit-sparkles.webp" width="160" height="109" alt="" aria-hidden="true">
         </div>
       </section>
 
