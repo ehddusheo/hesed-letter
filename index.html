@@ -262,7 +262,7 @@
       bottom: var(--book-bottom);
       left: calc((100% - var(--book-right)) / 2);
       transform: translateX(-50%);
-      width: min(19rem, calc(100% - var(--book-right) - 4.5rem));
+      width: calc((100% - var(--book-right)) / 2);
       height: 96px;
     }
     .cover-shortcut {
@@ -793,9 +793,12 @@
 
     shell.addEventListener("click", event => {
       if (event.defaultPrevented || performance.now() < suppressTapUntil || isLinkArea(event.target) || getSelection()?.type === "Range") return;
-      const { left, width } = book.getBoundingClientRect();
-      const position = (event.clientX - left) / width;
-      show(current + (position <= .28 ? -1 : 1));
+      const { left, top, right, bottom, width } = book.getBoundingClientRect();
+      const { clientX, clientY } = event;
+      if (clientX < left || clientX > right || clientY < top || clientY > bottom) return;
+      const position = (clientX - left) / width;
+      if (position >= .75) show(current + 1);
+      else if (position <= .28) show(current - 1);
     });
     shell.addEventListener("pointerdown", event => {
       if (!event.isPrimary || event.pointerType !== "touch") return;
