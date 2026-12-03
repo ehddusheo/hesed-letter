@@ -79,38 +79,49 @@
     }
     .bar a:focus-visible { outline-color: var(--desk-ink); }
     .book {
-      --book-right: .72rem;
-      --book-bottom: .44rem;
+      --leaf-x: .24rem;
+      --leaf-y: .147rem;
+      --book-right: calc(var(--leaf-x) * 3);
+      --book-bottom: calc(var(--leaf-y) * 3);
       --page-curve: .46rem .76rem .9rem .46rem;
       position: relative;
       isolation: isolate;
       padding: 0 var(--book-right) var(--book-bottom) 0;
       border-radius: .46rem .97rem 1.02rem .6rem;
-      box-shadow: .2rem .42rem .62rem #385b9540, .5rem 1rem 1.65rem #5376af45;
     }
-    .book::before {
+    .page-stack {
+      display: none;
       position: absolute;
-      inset: .18rem .33rem .33rem .2rem;
-      content: "";
-      border-radius: var(--page-curve);
-      background: linear-gradient(131deg, #fffaf1 30%, #f0e7d5);
-      box-shadow: 1px 1px #d6c6a8, 2px 2px #fbf3e4, 3px 3px #cbb998, 4px 4px #f7eee0;
+      inset: 0 var(--book-right) var(--book-bottom) 0;
       z-index: -1;
-    }
-    .book::after {
-      position: absolute;
-      content: "";
-      inset: .35rem .04rem 0 .16rem;
-      border-radius: var(--page-curve);
-      background: #ddc9a4;
       pointer-events: none;
-      z-index: -2;
     }
-    .book[data-last-page]:not(.is-curling) { box-shadow: none; }
-    .book[data-last-page]:not(.is-curling)::before,
-    .book[data-last-page]:not(.is-curling)::after { visibility: hidden; }
-    .book[data-last-page]:not(.is-curling) .signoff {
+    [data-ready] .page-stack { display: block; }
+    .page-stack::before, .stack-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--page-curve);
+    }
+    .page-stack::before {
+      content: "";
+      transform: translate(calc(var(--leaf-x) * var(--remaining, 3)), calc(var(--leaf-y) * var(--remaining, 3)));
       box-shadow: .2rem .42rem .62rem #385b9540, .5rem 1rem 1.65rem #5376af45;
+    }
+    .stack-leaf {
+      transform: translate(calc(var(--leaf-x) * var(--depth)), calc(var(--leaf-y) * var(--depth)));
+      background: linear-gradient(131deg, #fffaf1 30%, #f4eada);
+      border: 1px solid #d6c6a8;
+    }
+    .stack-leaf:nth-child(1) { --depth: 3; }
+    .stack-leaf:nth-child(2) { --depth: 2; }
+    .stack-leaf:nth-child(3) { --depth: 1; }
+    .stack-leaf.is-turned { opacity: 0; transform: translate(0, 0); }
+    @media (prefers-reduced-motion: no-preference) {
+      .page-stack::before, .stack-leaf {
+        transition: transform .34s ease, opacity .34s ease;
+      }
+      .book.is-curling .page-stack::before,
+      .book.is-curling .stack-leaf { transition-delay: .18s; }
     }
     [data-ready] .book {
       display: grid;
@@ -219,25 +230,32 @@
       border: 1px dashed var(--paper-seam);
       border-radius: .48rem .7rem .7rem .48rem;
     }
-    .cover-shortcut {
+    .cover-shortcut, .shortcut-label {
       position: absolute;
-      z-index: 4;
-      bottom: calc(var(--book-bottom) + .73rem);
-      left: calc((100% - var(--book-right)) / 2);
       transform: translateX(-50%);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: min(16rem, calc(100% - var(--book-right) - 6.5rem));
       min-height: 58px;
-      padding-inline: .6rem;
+    }
+    .cover-shortcut {
+      z-index: 4;
+      bottom: calc(var(--book-bottom) + .73rem);
+      left: calc((100% - var(--book-right)) / 2);
+      width: min(16rem, calc(100% - var(--book-right) - 6.5rem));
+      -webkit-tap-highlight-color: transparent;
+    }
+    .shortcut-label {
+      display: none;
+      left: 50%;
+      bottom: .73rem;
+      pointer-events: none;
       white-space: nowrap;
       color: var(--book-accent);
       font-size: .78rem;
       font-weight: 700;
-      text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
     }
+    [data-ready] .shortcut-label { display: inline-flex; }
     .greeting {
       width: max-content;
       margin: 0 auto .45rem;
@@ -316,7 +334,7 @@
       text-decoration: none;
     }
     .visit-link:hover, .visit-link:focus-visible { background: #f4ead8; }
-    .cover-shortcut:active { color: var(--ink); }
+    .book:has(.cover-shortcut:active) .shortcut-label { color: var(--ink); }
     .visit-link:active { background: #efe2cc; }
     .bar a, .cover-shortcut, .visit-link { touch-action: manipulation; }
     .link-caption { flex-shrink: 0; color: var(--letter-ink); font-size: .75rem; font-weight: 700; }
@@ -404,11 +422,15 @@
       <a href="https://www.hsdch.org/bbs/viewPage/8">교회 위치 <span aria-hidden="true">›</span></a>
     </header>
     <main class="book" aria-label="영어성경학교 초대장">
+      <div class="page-stack" aria-hidden="true">
+        <span class="stack-leaf"></span><span class="stack-leaf"></span><span class="stack-leaf"></span>
+      </div>
       <section class="page cover" id="cover" aria-labelledby="cover-title">
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title">영어성경학교</h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
         <img class="art" src="invite-bible.webp" width="624" height="468" alt="별빛 아래 두 친구가 금빛 십자가가 그려진 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high">
+        <span class="shortcut-label" aria-hidden="true">교회 위치 바로가기</span>
       </section>
 
       <section class="page letter" id="letter" aria-labelledby="letter-title">
@@ -446,7 +468,7 @@
         <div class="curl-shadow"></div>
         <div class="curl-scene"></div>
       </div>
-      <a class="cover-shortcut" href="#visit" hidden>교회 위치 바로가기</a>
+      <a class="cover-shortcut" href="#visit" aria-label="교회 위치 바로가기" hidden></a>
       <nav class="edges" aria-label="동화책 페이지 넘기기" hidden>
         <button type="button" class="corner corner--back" aria-label="이전 장"><span class="curl-paper" aria-hidden="true"></span></button>
         <button type="button" class="corner corner--next" aria-label="다음 장"><span class="curl-paper" aria-hidden="true"></span></button>
@@ -463,6 +485,7 @@
     const shell = document.querySelector(".shell");
     const book = shell.querySelector(".book");
     const pages = [...book.querySelectorAll(".page")];
+    const leaves = [...book.querySelectorAll(".stack-leaf")];
     const coverShortcut = book.querySelector(".cover-shortcut");
     const edges = book.querySelector(".edges");
     const back = edges.querySelector(".corner--back");
@@ -482,10 +505,12 @@
     let suppressTapUntil = 0;
 
     function updateNavigation() {
+      const remaining = pages.length - current - 1;
       coverShortcut.hidden = current !== 0;
       back.hidden = current === 0;
-      next.hidden = current === pages.length - 1;
-      book.toggleAttribute("data-last-page", next.hidden);
+      next.hidden = remaining === 0;
+      book.style.setProperty("--remaining", remaining);
+      leaves.forEach((leaf, index) => leaf.classList.toggle("is-turned", leaves.length - index > remaining));
       count.textContent = (current + 1) + " / " + pages.length;
     }
 
