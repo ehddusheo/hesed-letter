@@ -87,7 +87,7 @@
     [data-ready] .book {
       display: grid;
       grid-template-areas: "page";
-      min-height: clamp(21rem, calc(100svh - 8.25rem), 38rem);
+      min-height: clamp(21rem, calc(100svh - 6.25rem), 38rem);
       padding-right: .56rem;
       perspective: 850px;
       touch-action: pan-y pinch-zoom;
@@ -109,6 +109,19 @@
     .page + .page { margin-top: .8rem; }
     [data-ready] .page + .page { margin-top: 0; }
     .page.is-turning { z-index: 2; pointer-events: none; }
+    .turn-tone {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .turn-tone.fold {
+      background: linear-gradient(90deg, #52381c06 15%, #68441928 58%, #fff3cc72 88%, #fff9e6bf);
+    }
+    .turn-tone.shadow {
+      background: linear-gradient(90deg, #432d12a8, #50381864 26%, #593b241f 68%, transparent);
+      transform-origin: left center;
+    }
     .cover {
       text-align: center;
       align-items: center;
@@ -198,7 +211,7 @@
       line-height: 1.55;
     }
     .time { margin: .75rem 0; font-size: 1rem; font-weight: 700; }
-    .map-button, .controls button {
+    .map-button {
       min-height: 46px;
       padding: .43rem .75rem;
       border: 1px solid transparent;
@@ -225,31 +238,61 @@
       text-underline-offset: .22em;
       font-size: .9rem;
     }
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: .4rem;
-      margin-top: .85rem;
+    .edges {
+      position: absolute;
+      inset: 0 .56rem 0 0;
+      pointer-events: none;
+      z-index: 3;
     }
-    .controls button { cursor: pointer; }
-    .controls .back {
-      min-width: 3.85rem;
-      justify-self: start;
-      background: transparent;
-      color: var(--green);
-      border-color: #7c8b70;
+    .book:has(.is-turning) .edges { opacity: 0; }
+    .corner {
+      position: absolute;
+      bottom: 0;
+      width: clamp(3.2rem, 15vw, 4.3rem);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: .45rem;
+      background: none;
+      appearance: none;
+      cursor: pointer;
+      pointer-events: auto;
+      -webkit-tap-highlight-color: transparent;
     }
-    .controls .back[aria-disabled="true"] { opacity: .4; cursor: default; }
-    .controls .next { min-width: 6.4rem; justify-self: end; }
+    .corner--next { right: 0; }
+    .corner--back { left: 0; transform: scaleX(-1); }
+    .curl-paper {
+      position: absolute;
+      inset: 4px;
+      border-radius: 0 0 .73rem 0;
+      background: linear-gradient(136deg, #b4956455 49%, #fff7e1 52%, #f4e4c5 68%, #e9c894);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      transform-origin: bottom right;
+    }
+    .curl-paper::after {
+      content: "";
+      position: absolute;
+      right: 9px;
+      bottom: 9px;
+      width: .51rem;
+      height: .51rem;
+      border-top: 1.5px solid var(--green);
+      border-right: 1.5px solid var(--green);
+      transform: rotate(45deg);
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .curl-paper { transition: transform .34s ease; }
+      .corner:hover .curl-paper { transform: scale(1.14); }
+    }
     .page-number {
+      margin: .62rem 0 0;
+      text-align: center;
       color: var(--muted);
       font-size: .9rem;
       font-weight: 700;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .count { display: block; text-align: center; }
     .sr-only {
       position: absolute;
       width: 1px;
@@ -267,7 +310,7 @@
       .letter-copy { margin-top: .7rem; }
       .visit h2 { margin-bottom: .55rem; }
       .time { margin-block: .55rem; }
-      .controls { margin-top: .65rem; }
+      .page-number { margin-top: .55rem; }
     }
   </style>
 </head>
@@ -303,54 +346,101 @@
         <a class="map-button" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">네이버 지도에서 보기</a>
         <a class="official" href="https://www.hsdch.org/bbs/viewPage/8">교회 공식 안내</a>
       </section>
+      <nav class="edges" aria-label="동화책 페이지 넘기기" hidden>
+        <button type="button" class="corner corner--back" aria-label="이전 장"><span class="curl-paper" aria-hidden="true"></span></button>
+        <button type="button" class="corner corner--next" aria-label="다음 장"><span class="curl-paper" aria-hidden="true"></span></button>
+      </nav>
     </main>
 
-    <nav class="controls" aria-label="동화책 페이지 넘기기" hidden>
-      <button type="button" class="back">‹ 이전</button>
-      <span class="page-number count" aria-hidden="true"></span>
-      <button type="button" class="next">편지 펼치기</button>
-    </nav>
+    <p class="page-number" aria-hidden="true" hidden></p>
     <span class="sr-only" role="status"></span>
   </div>
 
   <script>
     const book = document.querySelector(".book");
     const pages = [...book.querySelectorAll(".page")];
-    const controls = document.querySelector(".controls");
-    const back = controls.querySelector(".back");
-    const next = controls.querySelector(".next");
-    const count = controls.querySelector(".count");
+    const edges = book.querySelector(".edges");
+    const back = edges.querySelector(".corner--back");
+    const next = edges.querySelector(".corner--next");
+    const count = document.querySelector(".page-number");
     const announcement = document.querySelector('[role="status"]');
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const nextLabels = ["편지 펼치기 ›", "다음 장 ›", "표지로"];
     let current = Math.max(0, pages.findIndex(page => "#" + page.id === location.hash));
     let turn;
     let touchStart;
+    let hint;
+    let suppressTapUntil = 0;
 
-    function updateControls() {
-      back.setAttribute("aria-disabled", String(current === 0));
-      next.textContent = nextLabels[current];
+    function updateEdges() {
+      back.hidden = current === 0;
+      next.hidden = current === pages.length - 1;
       count.textContent = (current + 1) + " / " + pages.length;
     }
 
-    function animateTurn(outgoing, incoming, direction) {
-      const hinge = direction > 0 ? "left center" : "right center";
-      outgoing.classList.add("is-turning");
-      const fold = outgoing.animate([
-        { transform: "rotateY(0deg)", transformOrigin: hinge, opacity: 1 },
-        { transform: "rotateY(" + (direction * -74) + "deg)", transformOrigin: hinge, opacity: .65, offset: .64 },
-        { transform: "rotateY(" + (direction * -89) + "deg)", transformOrigin: hinge, opacity: 0 }
-      ], { duration: 380, easing: "cubic-bezier(.35,.04,.56,1)", fill: "forwards" });
-      const reveal = incoming.animate([
-        { transform: "translateX(" + (direction * 6) + "px)", filter: "brightness(.91)" },
-        { transform: "translateX(0)", filter: "brightness(1)" }
-      ], { duration: 380, easing: "ease-out" });
-      return () => {
-        outgoing.hidden = true;
-        outgoing.classList.remove("is-turning");
-        fold.cancel();
-        reveal.cancel();
+    function cueCorner(delay) {
+      hint?.cancel();
+      if (reducedMotion.matches || typeof next.animate !== "function") return;
+      const flap = (next.hidden ? back : next).querySelector(".curl-paper");
+      hint = flap.animate([
+        { transform: "scale(1)", offset: 0 },
+        { transform: "scale(1.27) skew(-3deg, -2deg)", offset: .44 },
+        { transform: "scale(.98)", offset: .88 },
+        { transform: "scale(1)", offset: 1 }
+      ], { delay, duration: 990, easing: "cubic-bezier(.36,0,.27,1)" });
+    }
+
+    function addTone(page, style) {
+      const tone = document.createElement("span");
+      tone.className = "turn-tone " + style;
+      tone.setAttribute("aria-hidden", "true");
+      page.append(tone);
+      return tone;
+    }
+
+    function animateTurn(outgoing, incoming, forward) {
+      const sheet = forward ? outgoing : incoming;
+      const underneath = forward ? incoming : outgoing;
+      const fold = addTone(sheet, "fold");
+      const shadow = addTone(underneath, "shadow");
+      sheet.classList.add("is-turning");
+      const motion = {
+        duration: 560,
+        direction: forward ? "normal" : "reverse",
+        easing: "cubic-bezier(.43,.07,.39,.99)",
+        fill: "both"
       };
+      const flight = sheet.animate([
+        { transformOrigin: "left center", transform: "rotateY(0deg)", opacity: 1 },
+        { transformOrigin: "left center", transform: "rotateY(-12deg) skewY(-.65deg)", opacity: 1, offset: .23 },
+        { transformOrigin: "left center", transform: "rotateY(-63deg) skewY(-1.1deg)", opacity: 1, offset: .7 },
+        { transformOrigin: "left center", transform: "rotateY(-89deg) skewY(-.25deg)", opacity: 0 }
+      ], motion);
+      const glint = fold.animate([
+        { opacity: 0 }, { opacity: .85, offset: .55 }, { opacity: 1 }
+      ], motion);
+      const cast = shadow.animate([
+        { opacity: 0, transform: "scaleX(1)" },
+        { opacity: .7, transform: "scaleX(.75)", offset: .47 },
+        { opacity: .25, transform: "scaleX(.26)", offset: .84 },
+        { opacity: 0, transform: "scaleX(.03)" }
+      ], motion);
+
+      function finish() {
+        outgoing.hidden = true;
+        sheet.classList.remove("is-turning");
+        fold.remove();
+        shadow.remove();
+        flight.cancel();
+        glint.cancel();
+        cast.cancel();
+      }
+
+      flight.finished.then(() => {
+        finish();
+        turn = undefined;
+        cueCorner(330);
+      }, () => {});
+      return finish;
     }
 
     function show(index, record = true) {
@@ -359,44 +449,45 @@
         turn();
         turn = undefined;
       }
+      hint?.cancel();
       const outgoing = pages[current];
       const incoming = pages[index];
-      const direction = Math.sign(index - current);
+      const forward = index > current;
+      const focused = document.activeElement;
+      const needsFocus = outgoing.contains(focused) || focused === next && index === pages.length - 1 || focused === back && index === 0;
+      const heading = incoming.querySelector("h1, h2");
       current = index;
 
-      if (outgoing.contains(document.activeElement)) next.focus({ preventScroll: true });
-      outgoing.inert = true;
       incoming.inert = false;
       incoming.hidden = false;
+      if (needsFocus) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+      outgoing.inert = true;
       if (!reducedMotion.matches && typeof outgoing.animate === "function") {
-        const finish = animateTurn(outgoing, incoming, direction);
-        const timer = setTimeout(() => {
-          finish();
-          turn = undefined;
-        }, 400);
-        turn = () => {
-          clearTimeout(timer);
-          finish();
-        };
+        turn = animateTurn(outgoing, incoming, forward);
       } else {
         outgoing.hidden = true;
       }
 
       if (record) history.pushState(null, "", "#" + incoming.id);
-      updateControls();
-      announcement.textContent = (current + 1) + "장. " + incoming.querySelector("h1, h2").textContent.trim();
+      updateEdges();
+      announcement.textContent = (current + 1) + "장. " + heading.textContent.trim();
     }
 
     pages.forEach((page, index) => {
       page.hidden = index !== current;
       page.inert = index !== current;
     });
-    controls.hidden = false;
+    edges.hidden = false;
+    count.hidden = false;
     document.body.setAttribute("data-ready", "");
-    updateControls();
+    updateEdges();
+    cueCorner(650);
 
     back.addEventListener("click", () => show(current - 1));
-    next.addEventListener("click", () => show((current + 1) % pages.length));
+    next.addEventListener("click", () => show(current + 1));
     document.querySelector("[data-location]").addEventListener("click", event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
@@ -411,6 +502,13 @@
       event.preventDefault();
       show(current + (event.key === "ArrowRight" ? 1 : -1));
     });
+    book.addEventListener("click", event => {
+      if (performance.now() < suppressTapUntil || event.target.closest("a, button") || getSelection()?.type === "Range") return;
+      const { left, width } = book.getBoundingClientRect();
+      const position = (event.clientX - left) / width;
+      if (position >= .72) show(current + 1);
+      if (position <= .28) show(current - 1);
+    });
     book.addEventListener("pointerdown", event => {
       if (event.isPrimary && event.pointerType === "touch" && !event.target.closest("a, button")) {
         touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -423,6 +521,7 @@
       const dy = event.clientY - touchStart.y;
       touchStart = undefined;
       if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        suppressTapUntil = performance.now() + 320;
         show(current + (dx < 0 ? 1 : -1));
       }
     });
