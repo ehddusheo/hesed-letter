@@ -89,7 +89,6 @@
       grid-template-areas: "page";
       min-height: clamp(21rem, calc(100svh - 6.25rem), 38rem);
       padding-right: .56rem;
-      perspective: 850px;
       touch-action: pan-y pinch-zoom;
     }
     [data-ready] .page { grid-area: page; }
@@ -104,23 +103,75 @@
       border-left: 1px solid #b38c65;
       border-radius: .7rem 1rem 1rem .7rem;
       background: linear-gradient(90deg, #bc925e35, transparent 1.2rem), var(--paper);
-      backface-visibility: hidden;
     }
     .page + .page { margin-top: .8rem; }
     [data-ready] .page + .page { margin-top: 0; }
-    .page.is-turning { z-index: 2; pointer-events: none; }
-    .turn-tone {
+    .page::after {
+      content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       border-radius: inherit;
+      background: radial-gradient(#9b734c16 .42px, transparent .65px) 0 0 / 4px 5px,
+        radial-gradient(#8c734120 .35px, transparent .58px) 2px 1px / 7px 6px;
     }
-    .turn-tone.fold {
-      background: linear-gradient(90deg, #52381c06 15%, #68441928 58%, #fff3cc72 88%, #fff9e6bf);
+    .page.is-under-curl { visibility: hidden; }
+    .curl-layer {
+      position: absolute;
+      inset: 0 .56rem 0 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: .7rem 1rem 1rem .7rem;
     }
-    .turn-tone.shadow {
-      background: linear-gradient(90deg, #432d12a8, #50381864 26%, #593b241f 68%, transparent);
-      transform-origin: left center;
+    .curl-scene {
+      position: absolute;
+      inset: 0;
+      perspective: 1100px;
+      perspective-origin: 45% 50%;
+      transform-style: preserve-3d;
+    }
+    .curl-shadow {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 30%;
+      background: linear-gradient(90deg, #4c332189, #69503037 42%, transparent);
+    }
+    .curl-strip {
+      position: absolute;
+      inset: 0 auto 0 0;
+      transform-style: preserve-3d;
+    }
+    .curl-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .curl-face .curl-copy {
+      position: absolute;
+      inset: 0 auto auto 0;
+      margin: 0;
+      max-width: none;
+    }
+    .curl-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(76, 52, 24, var(--shade, 0));
+    }
+    .curl-reverse {
+      transform: rotateY(180deg);
+      background: radial-gradient(#9866402c .42px, transparent .72px) 0 0 / 4px 6px,
+        radial-gradient(#a2825633 .32px, transparent .58px) 2px 1px / 7px 5px,
+        linear-gradient(#f7e6c5, #fff5dc 20%, #fff3d9 76%, #eed8af);
+    }
+    .curl-strip:last-child .curl-front { border-radius: 0 1rem 1rem 0; }
+    .curl-strip:last-child .curl-reverse { border-radius: 1rem 0 0 1rem; }
+    .book.is-curling .edges { opacity: 0; }
+    .turn-audio {
+      display: none;
     }
     .cover {
       text-align: center;
@@ -244,7 +295,6 @@
       pointer-events: none;
       z-index: 3;
     }
-    .book:has(.is-turning) .edges { opacity: 0; }
     .corner {
       position: absolute;
       bottom: 0;
@@ -346,6 +396,10 @@
         <a class="map-button" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">네이버 지도에서 보기</a>
         <a class="official" href="https://www.hsdch.org/bbs/viewPage/8">교회 공식 안내</a>
       </section>
+      <div class="curl-layer" aria-hidden="true" inert hidden>
+        <div class="curl-shadow"></div>
+        <div class="curl-scene"></div>
+      </div>
       <nav class="edges" aria-label="동화책 페이지 넘기기" hidden>
         <button type="button" class="corner corner--back" aria-label="이전 장"><span class="curl-paper" aria-hidden="true"></span></button>
         <button type="button" class="corner corner--next" aria-label="다음 장"><span class="curl-paper" aria-hidden="true"></span></button>
@@ -353,6 +407,8 @@
     </main>
 
     <p class="page-number" aria-hidden="true" hidden></p>
+    <!-- Page turned by Beussa, CC0: https://freesound.org/s/749880/ -->
+    <audio class="turn-audio" src="page-turn.mp3" preload="auto" aria-hidden="true"></audio>
     <span class="sr-only" role="status"></span>
   </div>
 
@@ -364,11 +420,16 @@
     const next = edges.querySelector(".corner--next");
     const count = document.querySelector(".page-number");
     const announcement = document.querySelector('[role="status"]');
+    const audio = document.querySelector(".turn-audio");
+    const curlLayer = book.querySelector(".curl-layer");
+    const curlScene = curlLayer.querySelector(".curl-scene");
+    const curlShadow = curlLayer.querySelector(".curl-shadow");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let current = Math.max(0, pages.findIndex(page => "#" + page.id === location.hash));
     let turn;
     let touchStart;
     let hint;
+    let introTimer;
     let suppressTapUntil = 0;
 
     function updateEdges() {
@@ -389,86 +450,158 @@
       ], { delay, duration: 990, easing: "cubic-bezier(.36,0,.27,1)" });
     }
 
-    function addTone(page, style) {
-      const tone = document.createElement("span");
-      tone.className = "turn-tone " + style;
-      tone.setAttribute("aria-hidden", "true");
-      page.append(tone);
-      return tone;
+    function makeStrips(sheet, width, height) {
+      const count = Math.ceil(width / 9);
+      const step = width / count;
+      const template = sheet.cloneNode(true);
+      template.removeAttribute("id");
+      template.removeAttribute("inert");
+      template.removeAttribute("aria-labelledby");
+      template.querySelectorAll("[id]").forEach(element => element.removeAttribute("id"));
+      template.classList.add("curl-copy");
+      template.style.width = width + "px";
+      template.style.height = height + "px";
+
+      const fragment = document.createDocumentFragment();
+      const strips = Array.from({ length: count }, (_, index) => {
+        const start = index * step;
+        const sliceWidth = Math.min(step + 1.15, width - start);
+        const strip = document.createElement("div");
+        strip.className = "curl-strip";
+        strip.style.width = sliceWidth + "px";
+        const front = document.createElement("div");
+        front.className = "curl-face curl-front";
+        const copy = template.cloneNode(true);
+        copy.style.left = -start + "px";
+        front.append(copy);
+        const reverse = document.createElement("div");
+        reverse.className = "curl-face curl-reverse";
+        strip.append(front, reverse);
+        fragment.append(strip);
+        return { strip, center: start + sliceWidth / 2, half: sliceWidth / 2 };
+      });
+      curlScene.replaceChildren(fragment);
+      return strips;
     }
 
-    function animateTurn(outgoing, incoming, forward) {
-      const sheet = forward ? outgoing : incoming;
-      const underneath = forward ? incoming : outgoing;
-      const fold = addTone(sheet, "fold");
-      const shadow = addTone(underneath, "shadow");
-      sheet.classList.add("is-turning");
-      const motion = {
-        duration: 560,
-        direction: forward ? "normal" : "reverse",
-        easing: "cubic-bezier(.43,.07,.39,.99)",
-        fill: "both"
-      };
-      const flight = sheet.animate([
-        { transformOrigin: "left center", transform: "rotateY(0deg)", opacity: 1 },
-        { transformOrigin: "left center", transform: "rotateY(-12deg) skewY(-.65deg)", opacity: 1, offset: .23 },
-        { transformOrigin: "left center", transform: "rotateY(-63deg) skewY(-1.1deg)", opacity: 1, offset: .7 },
-        { transformOrigin: "left center", transform: "rotateY(-89deg) skewY(-.25deg)", opacity: 0 }
-      ], motion);
-      const glint = fold.animate([
-        { opacity: 0 }, { opacity: .85, offset: .55 }, { opacity: 1 }
-      ], motion);
-      const cast = shadow.animate([
-        { opacity: 0, transform: "scaleX(1)" },
-        { opacity: .7, transform: "scaleX(.75)", offset: .47 },
-        { opacity: .25, transform: "scaleX(.26)", offset: .84 },
-        { opacity: 0, transform: "scaleX(.03)" }
-      ], motion);
+    function drawCurl(strips, width, progress) {
+      const crease = width * (1 - 1.46 * progress);
+      const radius = width * (.18 - .045 * progress);
+      let rim = 0;
 
-      function finish() {
-        outgoing.hidden = true;
-        sheet.classList.remove("is-turning");
-        fold.remove();
-        shadow.remove();
-        flight.cancel();
-        glint.cancel();
-        cast.cancel();
+      // Paper wraps around a moving cylinder. Each narrow strip follows the local tangent.
+      for (const { strip, center, half } of strips) {
+        const distance = center - crease;
+        const angle = Math.max(0, Math.min(Math.PI, distance / radius));
+        const beyond = Math.max(0, distance - Math.PI * radius);
+        const x = distance <= 0 ? center : crease + radius * Math.sin(angle) - beyond;
+        const z = radius * (1 - Math.cos(angle));
+        const rise = -z * .08;
+        const taper = 1 - z / width * .68;
+        strip.style.transform = "translate3d(" + (x - half) + "px," + rise + "px," + z + "px) rotateY(" + -angle + "rad) scaleY(" + taper + ")";
+        const shade = Math.sin(angle) * .25 + (angle > Math.PI / 2 ? .025 : 0);
+        strip.style.setProperty("--shade", shade.toFixed(3));
+        rim = Math.max(rim, x + half);
       }
 
-      flight.finished.then(() => {
-        finish();
-        turn = undefined;
-        cueCorner(330);
-      }, () => {});
-      return finish;
+      curlShadow.style.transform = "translateX(" + Math.max(0, rim - 4) + "px)";
+      curlShadow.style.opacity = Math.min(1, progress * 4, rim / (width * .32));
     }
 
-    function show(index, record = true) {
+    function animateCurl(sheet, duration, progressAt, onFinish) {
+      const { width, height } = sheet.getBoundingClientRect();
+      const strips = makeStrips(sheet, width, height);
+      let progress = progressAt(0);
+      let frame;
+      let start;
+      curlLayer.hidden = false;
+      sheet.classList.add("is-under-curl");
+      book.classList.add("is-curling");
+      drawCurl(strips, width, progress);
+
+      function finish(completed) {
+        cancelAnimationFrame(frame);
+        sheet.classList.remove("is-under-curl");
+        book.classList.remove("is-curling");
+        curlLayer.hidden = true;
+        curlScene.replaceChildren();
+        turn = undefined;
+        onFinish(completed);
+      }
+
+      function tick(now) {
+        start ??= now;
+        const elapsed = Math.min(1, (now - start) / duration);
+        progress = progressAt(elapsed);
+        drawCurl(strips, width, progress);
+        if (elapsed < 1) frame = requestAnimationFrame(tick);
+        else finish(true);
+      }
+
+      frame = requestAnimationFrame(tick);
+      return { cancel: () => finish(false), progress: () => progress };
+    }
+
+    function ease(t) { return t * t * (3 - 2 * t); }
+
+    function previewCover() {
+      if (current || turn || reducedMotion.matches || document.hidden) return;
+      hint?.cancel();
+      const cover = pages[0];
+      const letter = pages[1];
+      letter.hidden = false;
+      turn = animateCurl(cover, 1660, elapsed => {
+        const lift = Math.min(1, elapsed / .41);
+        const settle = Math.min(1, Math.max(0, elapsed - .56) / .44);
+        return .49 * ease(lift) * (1 - ease(settle));
+      }, completed => {
+        letter.hidden = true;
+        if (completed) cueCorner(220);
+      });
+      turn.preview = true;
+    }
+
+    function playPaper() {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    }
+
+    function show(index, record = true, sound = record) {
       if (index < 0 || index >= pages.length || index === current) return;
-      if (turn) {
-        turn();
-        turn = undefined;
-      }
+      clearTimeout(introTimer);
+      const lift = turn?.preview && index === 1 ? turn.progress() : 0;
+      turn?.cancel();
       hint?.cancel();
       const outgoing = pages[current];
       const incoming = pages[index];
       const forward = index > current;
       const focused = document.activeElement;
-      const needsFocus = outgoing.contains(focused) || focused === next && index === pages.length - 1 || focused === back && index === 0;
+      const needsFocus = outgoing.contains(focused) ||
+        (focused === next && index === pages.length - 1) || (focused === back && index === 0);
       const heading = incoming.querySelector("h1, h2");
       current = index;
 
       incoming.inert = false;
       incoming.hidden = false;
-      if (needsFocus) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-      }
       outgoing.inert = true;
-      if (!reducedMotion.matches && typeof outgoing.animate === "function") {
-        turn = animateTurn(outgoing, incoming, forward);
-      } else {
+      if (sound) playPaper();
+      function settle(completed) {
         outgoing.hidden = true;
+        if (needsFocus && (document.activeElement === focused || document.activeElement === document.body)) {
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
+        if (completed) cueCorner(330);
+      }
+
+      if (!reducedMotion.matches) {
+        const sheet = forward ? outgoing : incoming;
+        turn = animateCurl(sheet, lift ? 560 : 760, elapsed => {
+          const movement = ease(elapsed);
+          return forward ? lift + (1 - lift) * movement : 1 - movement;
+        }, settle);
+      } else {
+        settle(false);
       }
 
       if (record) history.pushState(null, "", "#" + incoming.id);
@@ -484,7 +617,7 @@
     count.hidden = false;
     document.body.setAttribute("data-ready", "");
     updateEdges();
-    cueCorner(650);
+    if (current === 0 && !reducedMotion.matches) introTimer = setTimeout(previewCover, 480);
 
     back.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
@@ -495,6 +628,14 @@
     });
     window.addEventListener("hashchange", () => {
       show(Math.max(0, pages.findIndex(page => "#" + page.id === location.hash)), false);
+    });
+    window.addEventListener("resize", () => turn?.cancel());
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) {
+        clearTimeout(introTimer);
+        turn?.cancel();
+        hint?.cancel();
+      }
     });
     document.addEventListener("keydown", event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
