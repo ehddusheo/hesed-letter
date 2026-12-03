@@ -50,10 +50,10 @@
       z-index: -1;
       inset: 0;
       pointer-events: none;
-      background: url("paper-grain.webp") center / 25rem;
-      filter: grayscale(1) brightness(.54) contrast(3.5);
+      background: url("art/cover-crayon-paper.webp") center / 23rem;
+      filter: grayscale(1) brightness(.53) contrast(4.4);
       mix-blend-mode: overlay;
-      opacity: .68;
+      opacity: .82;
     }
     a { color: inherit; }
     :focus-visible { outline: 2px solid var(--letter-ink); outline-offset: 4px; }
@@ -187,6 +187,11 @@
       height: auto;
       pointer-events: none;
     }
+    .cover-glint {
+      top: 14%;
+      right: 17%;
+      width: clamp(1.85rem, 9.5vw, 2.45rem);
+    }
     .curl-layer {
       position: absolute;
       inset: 0 var(--book-right) var(--book-bottom) 0;
@@ -263,6 +268,10 @@
       border: 1px dashed var(--paper-seam);
       border-radius: .48rem .7rem .7rem .48rem;
       box-shadow: 0 .5px #fffdf2a3;
+    }
+    .cover::after {
+      background: url("art/cover-crayon-paper.webp") center / 22rem auto;
+      opacity: .48;
     }
     .cover-shortcut, .shortcut-label {
       position: absolute;
@@ -520,6 +529,7 @@
         <span class="stack-leaf"></span><span class="stack-leaf"></span><span class="stack-leaf"></span>
       </div>
       <section class="page cover" id="cover" aria-labelledby="cover-title">
+        <img class="page-mark cover-glint" src="art/cover-glint.webp" width="160" height="141" alt="" aria-hidden="true">
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title"><a class="story-link cover-title-link" href="https://www.hsdch.org/bbs/bbsList/25">영어성경학교</a></h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
