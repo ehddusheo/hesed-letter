@@ -70,8 +70,12 @@
       display: inline-flex;
       align-items: center;
       gap: .25rem;
+      text-decoration: none;
       text-decoration-color: #8ca5c7;
       text-underline-offset: .22em;
+    }
+    .bar a:hover, .bar a:focus-visible, .visit-link:hover, .visit-link:focus-visible {
+      text-decoration-line: underline;
     }
     .bar a:focus-visible { outline-color: var(--desk-ink); }
     .book {
@@ -250,11 +254,12 @@
     }
     .letter-copy p { margin: 0; }
     .letter-teaser { color: var(--letter-ink); font-weight: 700; }
+    .signoff { align-items: center; text-align: center; }
+    .signoff .tape { width: 3.4rem; margin: 0 0 1.2rem; }
     .signature {
-      margin: 1.05rem 0 0;
       color: var(--letter-ink);
-      font: 700 clamp(1.35rem, 5.4vw, 1.75rem)/1.18 var(--pen);
-      transform: rotate(-2deg);
+      font: 700 clamp(2rem, 8.4vw, 3.3rem)/1.12 var(--pen);
+      transform: rotate(-3deg);
     }
     .visit { color: var(--book-ink); }
     .visit h2 { margin: .08rem 0 .9rem; }
@@ -271,8 +276,8 @@
       font-style: normal;
       line-height: 1.55;
     }
-    .time { margin: .65rem 0 .2rem; color: var(--muted); font-size: .94rem; font-weight: 700; }
-    .map-link {
+    .time { margin: .25rem 0 0; font-size: .94rem; font-weight: 700; }
+    .visit-link {
       min-height: 44px;
       width: fit-content;
       display: inline-flex;
@@ -280,7 +285,7 @@
       padding-inline: .25rem;
       margin-left: -.25rem;
       color: var(--book-accent);
-      font-weight: 700;
+      text-decoration: none;
       text-underline-offset: .22em;
     }
     .edges {
@@ -342,7 +347,6 @@
       .tape { margin-bottom: .75rem; }
       .letter-copy { margin-top: .7rem; }
       .visit h2 { margin-bottom: .55rem; }
-      .time { margin-top: .55rem; }
       .page-number { margin-top: .55rem; }
     }
   </style>
@@ -372,10 +376,17 @@
       <section class="page visit" id="visit" aria-labelledby="visit-title">
         <h2 id="visit-title">여기서 만나!</h2>
         <p class="place">대전 헤세드교회</p>
-        <address>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관</address>
-        <p class="time">유초등부 예배 · 주일 오전 11시</p>
-        <a class="map-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">네이버 지도에서 보기</a>
-        <p class="signature">헤세드 유초등부 친구가 ♡</p>
+        <address>
+          <a class="visit-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">
+            <span>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관 <span class="sr-only">네이버 지도에서 보기</span></span>
+          </a>
+        </address>
+        <p class="time"><a class="visit-link" href="https://www.hsdch.org/bbs/bbsList/25">유초등부 예배 · 주일 오전 11시</a></p>
+      </section>
+
+      <section class="page signoff" id="signoff" aria-labelledby="signoff-title">
+        <span class="tape" aria-hidden="true"></span>
+        <h2 class="signature" id="signoff-title">헤세드 유초등부<br> 친구가 ♡</h2>
       </section>
       <div class="curl-layer" aria-hidden="true" inert hidden>
         <div class="curl-shadow"></div>
