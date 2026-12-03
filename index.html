@@ -240,9 +240,10 @@
     }
     .cover-shortcut {
       z-index: 4;
-      bottom: calc(var(--book-bottom) + .73rem);
+      bottom: calc(var(--book-bottom) + .73rem - 11px);
       left: calc((100% - var(--book-right)) / 2);
-      width: min(16rem, calc(100% - var(--book-right) - 6.5rem));
+      width: min(18rem, calc(100% - var(--book-right) - 4.8rem));
+      min-height: 80px;
       -webkit-tap-highlight-color: transparent;
     }
     .shortcut-label {
@@ -730,6 +731,7 @@
     back.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
     coverShortcut.addEventListener("click", event => {
+      event.stopPropagation();
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       show(pages.findIndex(page => "#" + page.id === coverShortcut.hash), { animate: false, sound: false });
