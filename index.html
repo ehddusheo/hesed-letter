@@ -19,8 +19,11 @@
       --paper: #fffdf7;
       --book-ink: #65502e;
       --book-accent: #765a30;
-      --paper-seam: #c2ae88;
-      --gutter: #9582631d;
+      --paper-seam: #b39b758c;
+      --paper-light:
+        linear-gradient(90deg, #6a51302c, #81634315 3px, #fffffd7a 8px, transparent 25px),
+        linear-gradient(0deg, #7f664022, #f8ebc606 6px, transparent 17px),
+        linear-gradient(270deg, #8d6f3a14, transparent 10px);
       --letter-ink: #805f2c;
       --ink: #342c24;
       --muted: #695c4c;
@@ -105,12 +108,18 @@
     .page-stack::before {
       content: "";
       transform: translate(calc(var(--leaf-x) * var(--remaining, 3)), calc(var(--leaf-y) * var(--remaining, 3)));
-      box-shadow: .2rem .42rem .62rem #385b9540, .5rem 1rem 1.65rem #5376af45;
+      box-shadow: .04rem .12rem .18rem #35334555,
+        .24rem .45rem .62rem #3c4a653d,
+        .55rem .92rem 1.55rem #40588536;
     }
     .stack-leaf {
       transform: translate(calc(var(--leaf-x) * var(--depth)), calc(var(--leaf-y) * var(--depth)));
-      background: linear-gradient(131deg, #fffaf1 30%, #f4eada);
-      border: 1px solid #d6c6a8;
+      background: linear-gradient(0deg, #c0ab8a4d, transparent .55rem),
+        linear-gradient(270deg, #c6b69873, transparent .78rem), #fcf6eb;
+      border: 1px solid #fff8ec;
+      border-right-color: #c9ba9c;
+      border-bottom-color: #bfaf91;
+      box-shadow: inset -.5px -.7px #fff9ec;
     }
     .stack-leaf:nth-child(1) { --depth: 3; }
     .stack-leaf:nth-child(2) { --depth: 2; }
@@ -131,26 +140,33 @@
     [data-ready] .page { grid-area: page; }
     .page {
       position: relative;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       justify-content: center;
       margin: 0;
       padding: clamp(1.2rem, 5.5vw, 2.3rem);
-      border: 1px solid #e7dcc5;
+      border: 1px solid #fff9ef;
+      border-color: #fff9ef #e0d3b7 #d9c9aa #e5d8bd;
       border-radius: var(--page-curve);
-      background: linear-gradient(90deg, var(--gutter), transparent 1.2rem), var(--paper);
+      background: var(--paper-light), var(--paper);
+      box-shadow: inset -.35px -.6px #fff9ed;
     }
     .page + .page { margin-top: .8rem; }
     [data-ready] .page + .page { margin-top: 0; }
-    .page::after {
+    .page::after, .curl-back-paper::before {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: -1;
       pointer-events: none;
       border-radius: inherit;
-      background: radial-gradient(#9b734c16 .42px, transparent .65px) 0 0 / 4px 5px,
-        radial-gradient(#8c734120 .35px, transparent .58px) 2px 1px / 7px 6px;
+      background: url("paper-grain.webp") 48% 36% / 23rem 23rem;
+      opacity: .35;
     }
+    .letter::after { background-position: 17% 58%; }
+    .visit::after { background-position: 79% 13%; }
+    .signoff::after { background-position: 63% 71%; }
     .page.is-under-curl { visibility: hidden; }
     .curl-layer {
       position: absolute;
@@ -204,10 +220,9 @@
     }
     .curl-reverse { transform: rotateY(180deg); }
     .curl-back-paper {
+      isolation: isolate;
       border-radius: var(--page-curve);
-      background: radial-gradient(#93877c24 .42px, transparent .72px) 0 0 / 4px 6px,
-        radial-gradient(#a1948530 .32px, transparent .58px) 2px 1px / 7px 5px,
-        linear-gradient(#efe8d9, #fffdf5 20%, #fffaf0 76%, #ece2cc);
+      background: linear-gradient(#efe8d9, #fffdf5 20%, #fffaf0 76%, #ece2cc);
     }
     .book.is-curling .edges { opacity: 0; }
     .turn-audio {
@@ -217,9 +232,9 @@
       text-align: center;
       align-items: center;
       color: var(--book-ink);
-      border-color: #e4d5b6;
+      border-color: #fff8eb #e2d3b5 #d7c7a5 #e5d6bb;
       background:
-        linear-gradient(90deg, var(--gutter), transparent 1.15rem),
+        var(--paper-light),
         radial-gradient(ellipse at 48% 40%, var(--paper) 32%, #faf4e6 100%);
     }
     .cover::before {
@@ -229,6 +244,7 @@
       pointer-events: none;
       border: 1px dashed var(--paper-seam);
       border-radius: .48rem .7rem .7rem .48rem;
+      box-shadow: 0 .5px #fffdf2a3;
     }
     .cover-shortcut, .shortcut-label {
       position: absolute;
@@ -365,7 +381,8 @@
       position: absolute;
       inset: 4px;
       border-radius: 0 0 .73rem 0;
-      background: linear-gradient(136deg, #9c865d45 49%, #fffdf6 52%, #f5edda 68%, #e9dabb);
+      background: linear-gradient(136deg, #80694d38 48%, #b6a07a69 50%, #fffdf6 52%, #f2e7d2 72%, #e6d6b9);
+      box-shadow: inset -.4px -.75px #ad947060;
       clip-path: polygon(100% 0, 100% 100%, 0 100%);
       transform-origin: bottom right;
     }
