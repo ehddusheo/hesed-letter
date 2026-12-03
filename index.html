@@ -187,11 +187,6 @@
       height: auto;
       pointer-events: none;
     }
-    .cover-sparkles {
-      top: 13%;
-      right: 15%;
-      width: clamp(2rem, 10.5vw, 2.8rem);
-    }
     .curl-layer {
       position: absolute;
       inset: 0 var(--book-right) var(--book-bottom) 0;
@@ -356,9 +351,9 @@
     .letter-copy p { margin: 0; }
     .letter-teaser { color: var(--letter-ink); font-weight: 700; }
     .letter-heart {
-      top: 23%;
-      right: 14%;
-      width: clamp(2.4rem, 12vw, 3.2rem);
+      top: 16.5%;
+      right: 17%;
+      width: clamp(2.45rem, 12.4vw, 3.25rem);
     }
     .signoff { align-items: center; }
     .closing-note {
@@ -386,11 +381,6 @@
       width: 100%;
       height: auto;
       pointer-events: none;
-    }
-    .signoff-heart {
-      left: 1.65rem;
-      bottom: .75rem;
-      width: clamp(2rem, 10vw, 2.65rem);
     }
     .visit { color: var(--book-ink); }
     .visit-heading {
@@ -421,9 +411,9 @@
     }
     .visit-details { position: relative; }
     .visit-sparkles {
-      top: calc(100% + .85rem);
-      left: 14%;
-      width: clamp(2.05rem, 10.2vw, 2.7rem);
+      top: calc(100% + clamp(1rem, 5.5svh, 2.55rem));
+      left: 18%;
+      width: clamp(2.5rem, 12.7vw, 3.15rem);
     }
     address {
       color: var(--muted);
@@ -496,7 +486,8 @@
       h1, h2 { font-size: clamp(2.4rem, 9.5vw, 3.1rem); }
       .art { width: min(100%, 17rem, 34svh); }
       .tape { margin-bottom: .75rem; }
-      .letter-heart { top: 16%; }
+      .letter-heart { top: 13%; }
+      .visit-sparkles { top: calc(100% + 1.1rem); }
       .letter-copy { margin-top: .7rem; }
       .page-number { margin-top: .55rem; }
     }
@@ -529,7 +520,6 @@
         <span class="stack-leaf"></span><span class="stack-leaf"></span><span class="stack-leaf"></span>
       </div>
       <section class="page cover" id="cover" aria-labelledby="cover-title">
-        <img class="page-mark cover-sparkles" src="art/cover-sparkles.webp" width="160" height="146" alt="" aria-hidden="true">
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title"><a class="story-link cover-title-link" href="https://www.hsdch.org/bbs/bbsList/25">영어성경학교</a></h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
@@ -578,7 +568,6 @@
           <a class="story-link closing-envelope-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회" aria-label="편지봉투로 네이버 지도 열기">
             <img class="closing-envelope" src="envelope-heart.webp" width="320" height="320" alt="">
           </a>
-          <img class="page-mark signoff-heart" src="art/signoff-heart.webp" width="160" height="104" alt="" aria-hidden="true">
         </div>
       </section>
       <div class="curl-layer" aria-hidden="true" inert hidden>
