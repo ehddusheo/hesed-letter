@@ -252,25 +252,36 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 58px;
+      white-space: nowrap;
+      font-size: .78rem;
+      font-weight: 700;
     }
-    .cover-shortcut {
+    .cover-shortcut-area {
+      position: absolute;
       z-index: 4;
       bottom: var(--book-bottom);
       left: calc((100% - var(--book-right)) / 2);
+      transform: translateX(-50%);
       width: min(19rem, calc(100% - var(--book-right) - 4.5rem));
-      min-height: 96px;
+      height: 96px;
+    }
+    .cover-shortcut {
+      left: 50%;
+      bottom: calc(.73rem + 29px);
+      transform: translate(-50%, 50%);
+      padding: 2px 3px;
+      color: transparent;
+      text-decoration: none;
       -webkit-tap-highlight-color: transparent;
     }
+    .cover-shortcut::before { content: attr(aria-label); }
     .shortcut-label {
       display: none;
       left: 50%;
       bottom: .73rem;
       pointer-events: none;
-      white-space: nowrap;
+      min-height: 58px;
       color: var(--book-accent);
-      font-size: .78rem;
-      font-weight: 700;
     }
     [data-ready] .shortcut-label { display: inline-flex; }
     .greeting {
@@ -419,7 +430,7 @@
       .page-number { margin-top: .55rem; }
     }
     @media (max-height: 530px) {
-      .cover-shortcut { min-height: 82px; }
+      .cover-shortcut-area { height: 82px; }
     }
     @media (max-width: 500px) {
       .shell {
@@ -489,7 +500,9 @@
         <div class="curl-shadow"></div>
         <div class="curl-scene"></div>
       </div>
-      <a class="cover-shortcut" href="https://www.hsdch.org/bbs/viewPage/8" aria-label="교회 위치 바로가기" hidden></a>
+      <div class="cover-shortcut-area" data-link-zone hidden>
+        <a class="cover-shortcut" href="https://www.hsdch.org/bbs/viewPage/8" aria-label="교회 위치 바로가기"></a>
+      </div>
       <nav class="edges" aria-label="동화책 페이지 넘기기" hidden>
         <button type="button" class="corner corner--back" aria-label="이전 장"><span class="curl-paper" aria-hidden="true"></span></button>
         <button type="button" class="corner corner--next" aria-label="다음 장"><span class="curl-paper" aria-hidden="true"></span></button>
@@ -507,7 +520,8 @@
     const book = shell.querySelector(".book");
     const pages = [...book.querySelectorAll(".page")];
     const leaves = [...book.querySelectorAll(".stack-leaf")];
-    const coverShortcut = book.querySelector(".cover-shortcut");
+    const coverShortcutArea = book.querySelector(".cover-shortcut-area");
+    const coverShortcut = coverShortcutArea.querySelector(".cover-shortcut");
     const edges = book.querySelector(".edges");
     const back = edges.querySelector(".corner--back");
     const next = edges.querySelector(".corner--next");
@@ -527,7 +541,7 @@
 
     function updateNavigation() {
       const remaining = pages.length - current - 1;
-      coverShortcut.hidden = current !== 0;
+      coverShortcutArea.hidden = current !== 0;
       back.hidden = current === 0;
       next.hidden = remaining === 0;
       book.style.setProperty("--remaining", remaining);
@@ -750,6 +764,14 @@
 
     back.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
+    coverShortcutArea.addEventListener("click", event => event.stopPropagation());
+    coverShortcutArea.addEventListener("touchend", event => {
+      const { clientX, clientY } = event.changedTouches[0];
+      const { left, top, right, bottom } = coverShortcut.getBoundingClientRect();
+      if (clientX < left || clientX > right || clientY < top || clientY > bottom) {
+        event.preventDefault();
+      }
+    }, { passive: false });
     window.addEventListener("hashchange", () => {
       show(Math.max(0, pages.findIndex(page => "#" + page.id === location.hash)), { record: false });
     });
