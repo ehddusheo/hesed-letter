@@ -224,7 +224,6 @@
       border-radius: var(--page-curve);
       background: linear-gradient(#efe8d9, #fffdf5 20%, #fffaf0 76%, #ece2cc);
     }
-    .book.is-curling .edges { opacity: 0; }
     .turn-audio {
       display: none;
     }
@@ -387,20 +386,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     .corner--next { right: 0; }
-    .corner--back { left: 0; transform: scaleX(-1); }
-    .curl-paper {
-      position: absolute;
-      inset: 4px;
-      border-radius: 0 0 .73rem 0;
-      background: linear-gradient(136deg, #80694d38 48%, #b6a07a69 50%, #fffdf6 52%, #f2e7d2 72%, #e6d6b9);
-      box-shadow: inset -.4px -.75px #ad947060;
-      clip-path: polygon(100% 0, 100% 100%, 0 100%);
-      transform-origin: bottom right;
-    }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .curl-paper { transition: transform .34s ease; }
-      .corner:hover .curl-paper { transform: scale(1.14); }
-    }
+    .corner--back { left: 0; }
     .page-number {
       margin: .62rem 0 0;
       text-align: center;
@@ -504,8 +490,8 @@
         <a class="cover-shortcut" href="https://www.hsdch.org/bbs/viewPage/8" aria-label="교회 위치 바로가기"></a>
       </div>
       <nav class="edges" aria-label="동화책 페이지 넘기기" hidden>
-        <button type="button" class="corner corner--back" aria-label="이전 장"><span class="curl-paper" aria-hidden="true"></span></button>
-        <button type="button" class="corner corner--next" aria-label="다음 장"><span class="curl-paper" aria-hidden="true"></span></button>
+        <button type="button" class="corner corner--back" aria-label="이전 장"></button>
+        <button type="button" class="corner corner--next" aria-label="다음 장"></button>
       </nav>
     </main>
 
@@ -535,7 +521,6 @@
     let current = Math.max(0, pages.findIndex(page => "#" + page.id === location.hash));
     let turn;
     let touchStart;
-    let hint;
     let introTimer;
     let suppressTapUntil = 0;
 
@@ -547,18 +532,6 @@
       book.style.setProperty("--remaining", remaining);
       leaves.forEach((leaf, index) => leaf.classList.toggle("is-turned", leaves.length - index > remaining));
       count.textContent = (current + 1) + " / " + pages.length;
-    }
-
-    function cueCorner(delay) {
-      hint?.cancel();
-      if (reducedMotion.matches || typeof next.animate !== "function") return;
-      const flap = (next.hidden ? back : next).querySelector(".curl-paper");
-      hint = flap.animate([
-        { transform: "scale(1)", offset: 0 },
-        { transform: "scale(1.27) skew(-3deg, -2deg)", offset: .44 },
-        { transform: "scale(.98)", offset: .88 },
-        { transform: "scale(1)", offset: 1 }
-      ], { delay, duration: 990, easing: "cubic-bezier(.36,0,.27,1)" });
     }
 
     function makeStrips(sheet, width, height, geometry) {
@@ -661,14 +634,14 @@
       curlShadow.style.height = geometry.axisLength + "px";
       drawCurl(strips, geometry, progress);
 
-      function finish(completed) {
+      function finish() {
         cancelAnimationFrame(frame);
         sheet.classList.remove("is-under-curl");
         book.classList.remove("is-curling");
         curlLayer.hidden = true;
         curlScene.replaceChildren();
         turn = undefined;
-        onFinish(completed);
+        onFinish();
       }
 
       function tick(now) {
@@ -677,18 +650,17 @@
         progress = progressAt(elapsed);
         drawCurl(strips, geometry, progress);
         if (elapsed < 1) frame = requestAnimationFrame(tick);
-        else finish(true);
+        else finish();
       }
 
       frame = requestAnimationFrame(tick);
-      return { cancel: () => finish(false), progress: () => progress };
+      return { cancel: finish, progress: () => progress };
     }
 
     function ease(t) { return t * t * (3 - 2 * t); }
 
     function previewCover() {
       if (current || turn || reducedMotion.matches || document.hidden) return;
-      hint?.cancel();
       const cover = pages[0];
       const letter = pages[1];
       letter.hidden = false;
@@ -697,9 +669,8 @@
         const lift = Math.min(1, cycle / .42);
         const settle = Math.min(1, Math.max(0, cycle - .52) / .42);
         return .285 * ease(lift) * (1 - ease(settle));
-      }, completed => {
+      }, () => {
         letter.hidden = true;
-        if (completed) cueCorner(220);
       });
       turn.preview = true;
     }
@@ -714,7 +685,6 @@
       clearTimeout(introTimer);
       const lift = turn?.preview && index === 1 ? turn.progress() : 0;
       turn?.cancel();
-      hint?.cancel();
       const outgoing = pages[current];
       const incoming = pages[index];
       const forward = index > current;
@@ -728,13 +698,12 @@
       incoming.hidden = false;
       outgoing.inert = true;
       if (record) playPaper();
-      function settle(completed) {
+      function settle() {
         outgoing.hidden = true;
         if (needsFocus && (document.activeElement === focused || document.activeElement === document.body)) {
           heading.tabIndex = -1;
           heading.focus({ preventScroll: true });
         }
-        if (completed) cueCorner(330);
       }
 
       if (!reducedMotion.matches) {
@@ -744,7 +713,7 @@
           return forward ? lift + (1 - lift) * movement : 1 - movement;
         }, settle);
       } else {
-        settle(false);
+        settle();
       }
 
       if (record) history.pushState(null, "", "#" + incoming.id);
@@ -780,7 +749,6 @@
       if (reducedMotion.matches) {
         clearTimeout(introTimer);
         turn?.cancel();
-        hint?.cancel();
       }
     });
     document.addEventListener("keydown", event => {
