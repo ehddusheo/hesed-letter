@@ -231,14 +231,12 @@
       width: min(16rem, calc(100% - var(--book-right) - 6.5rem));
       min-height: 58px;
       padding-inline: .6rem;
-      border: 1px solid #e8dcc4;
-      border-radius: .52rem;
-      background: #fbf6ed;
       white-space: nowrap;
       color: var(--book-accent);
-      font-size: .83rem;
+      font-size: .78rem;
       font-weight: 700;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
     }
     .greeting {
       width: max-content;
@@ -317,9 +315,9 @@
       color: var(--book-accent);
       text-decoration: none;
     }
-    .cover-shortcut:hover, .cover-shortcut:focus-visible,
     .visit-link:hover, .visit-link:focus-visible { background: #f4ead8; }
-    .cover-shortcut:active, .visit-link:active { background: #efe2cc; }
+    .cover-shortcut:active { color: var(--ink); }
+    .visit-link:active { background: #efe2cc; }
     .bar a, .cover-shortcut, .visit-link { touch-action: manipulation; }
     .link-caption { flex-shrink: 0; color: var(--letter-ink); font-size: .75rem; font-weight: 700; }
     .edges {
