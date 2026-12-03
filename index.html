@@ -311,17 +311,6 @@
     }
     #cover.is-under-curl .cover-art-link { visibility: visible; }
     #cover.is-under-curl .art { visibility: hidden; }
-    .page-accent {
-      position: absolute;
-      right: clamp(1.3rem, 5.5vw, 2.2rem);
-      bottom: clamp(1.2rem, 7svh, 3.65rem);
-      width: clamp(3.9rem, 20vw, 5.5rem);
-      height: auto;
-      aspect-ratio: 1;
-      object-fit: contain;
-      pointer-events: none;
-    }
-    .visit .page-accent { top: clamp(1.25rem, 9svh, 4.75rem); bottom: auto; }
     .tape {
       display: block;
       width: 4.5rem;
@@ -373,9 +362,28 @@
       pointer-events: none;
     }
     .visit { color: var(--book-ink); }
-    .visit h2 { margin: .08rem 0 .9rem; }
+    .visit-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: .5rem;
+      margin-bottom: .62rem;
+    }
+    .visit-heading h2 {
+      margin: 0 0 .5rem;
+      font-size: clamp(2.075rem, 10.5vw, 3.4rem);
+    }
+    .visit-illustration {
+      display: block;
+      width: clamp(4rem, 22vw, 6rem);
+      height: auto;
+      margin-right: .16rem;
+      transform: rotate(4deg);
+      transform-origin: 50% 70%;
+      pointer-events: none;
+    }
     .place {
-      margin: 0 0 .38rem;
+      margin: 0;
       color: var(--ink);
       font-size: clamp(1.28rem, 5.1vw, 1.52rem);
       font-weight: 700;
@@ -451,11 +459,8 @@
       .cover { padding-bottom: 2.3rem; }
       h1, h2 { font-size: clamp(2.4rem, 9.5vw, 3.1rem); }
       .cover-art-link { width: min(100%, 17rem, 34svh); }
-      .page-accent { width: 3.5rem; bottom: 1rem; }
-      .visit .page-accent { top: 1rem; }
       .tape { margin-bottom: .75rem; }
       .letter-copy { margin-top: .7rem; }
-      .visit h2 { margin-bottom: .55rem; }
       .page-number { margin-top: .55rem; }
     }
     @media (max-height: 530px) {
@@ -505,10 +510,14 @@
       </section>
 
       <section class="page visit" id="visit" aria-labelledby="visit-title">
-        <img class="page-accent" src="church-path.webp" width="320" height="320" alt="">
-        <h2 id="visit-title">여기서 만나!</h2>
+        <div class="visit-heading">
+          <div>
+            <h2 id="visit-title">여기서 만나!</h2>
+            <p class="place" data-link-zone>대전 헤세드교회</p>
+          </div>
+          <img class="visit-illustration" src="church-path.webp" width="320" height="320" alt="">
+        </div>
         <div data-link-zone>
-          <p class="place">대전 헤세드교회</p>
           <address>
             <a class="visit-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">
               <span>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관</span>
