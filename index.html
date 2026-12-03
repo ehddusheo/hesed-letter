@@ -201,7 +201,7 @@
         linear-gradient(90deg, var(--gutter), transparent 1.15rem),
         radial-gradient(ellipse at 48% 40%, var(--paper) 32%, #faf4e6 100%);
     }
-    .cover::before, .visit::before {
+    .cover::before {
       content: "";
       position: absolute;
       inset: .68rem;
@@ -251,15 +251,12 @@
     .letter-copy p { margin: 0; }
     .letter-teaser { color: var(--letter-ink); font-weight: 700; }
     .signature {
-      margin: .2rem 0 0;
+      margin: 1.05rem 0 0;
       color: var(--letter-ink);
       font: 700 clamp(1.35rem, 5.4vw, 1.75rem)/1.18 var(--pen);
       transform: rotate(-2deg);
     }
-    .visit {
-      background: linear-gradient(90deg, var(--gutter), transparent 1.2rem), #fffaf1;
-      color: var(--book-ink);
-    }
+    .visit { color: var(--book-ink); }
     .visit h2 { margin: .08rem 0 .9rem; }
     .place {
       margin: 0 0 .38rem;
@@ -274,33 +271,17 @@
       font-style: normal;
       line-height: 1.55;
     }
-    .time { margin: .75rem 0; font-size: 1rem; font-weight: 700; }
-    .map-button {
-      min-height: 46px;
-      padding: .43rem .75rem;
-      border: 1px solid transparent;
-      border-radius: .48rem .58rem .48rem .58rem;
-      background: var(--book-accent);
-      color: var(--paper);
-      font: 700 1rem/1.25 var(--body);
-      text-align: center;
-    }
-    .map-button {
-      display: grid;
-      place-items: center;
-      width: 100%;
-      margin-top: .12rem;
-      text-decoration: none;
-    }
-    .official {
+    .time { margin: .65rem 0 .2rem; color: var(--muted); font-size: .94rem; font-weight: 700; }
+    .map-link {
       min-height: 44px;
       width: fit-content;
       display: inline-flex;
       align-items: center;
       padding-inline: .25rem;
       margin-left: -.25rem;
+      color: var(--book-accent);
+      font-weight: 700;
       text-underline-offset: .22em;
-      font-size: .9rem;
     }
     .edges {
       position: absolute;
@@ -361,7 +342,7 @@
       .tape { margin-bottom: .75rem; }
       .letter-copy { margin-top: .7rem; }
       .visit h2 { margin-bottom: .55rem; }
-      .time { margin-block: .55rem; }
+      .time { margin-top: .55rem; }
       .page-number { margin-top: .55rem; }
     }
   </style>
@@ -386,7 +367,6 @@
         <div class="letter-copy">
           <p>우리 같이 성경 읽을래?<br>영어로 차근차근 읽어 보자.<br>내 옆자리는 비워 둘게!<br><span class="letter-teaser">오는 길은…</span></p>
         </div>
-        <p class="signature">헤세드 유초등부 친구가 ♡</p>
       </section>
 
       <section class="page visit" id="visit" aria-labelledby="visit-title">
@@ -394,8 +374,8 @@
         <p class="place">대전 헤세드교회</p>
         <address>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관</address>
         <p class="time">유초등부 예배 · 주일 오전 11시</p>
-        <a class="map-button" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">네이버 지도에서 보기</a>
-        <a class="official" href="https://www.hsdch.org/bbs/viewPage/8">교회 공식 안내</a>
+        <a class="map-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">네이버 지도에서 보기</a>
+        <p class="signature">헤세드 유초등부 친구가 ♡</p>
       </section>
       <div class="curl-layer" aria-hidden="true" inert hidden>
         <div class="curl-shadow"></div>
