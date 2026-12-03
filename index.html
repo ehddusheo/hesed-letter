@@ -256,10 +256,10 @@
     }
     .cover-shortcut {
       z-index: 4;
-      bottom: calc(var(--book-bottom) + .73rem - 11px);
+      bottom: var(--book-bottom);
       left: calc((100% - var(--book-right)) / 2);
-      width: min(18rem, calc(100% - var(--book-right) - 4.8rem));
-      min-height: 80px;
+      width: min(20rem, calc(100% - var(--book-right) - 4rem));
+      min-height: 104px;
       -webkit-tap-highlight-color: transparent;
     }
     .shortcut-label {
@@ -418,6 +418,9 @@
       .visit h2 { margin-bottom: .55rem; }
       .page-number { margin-top: .55rem; }
     }
+    @media (max-height: 530px) {
+      .cover-shortcut { min-height: 84px; }
+    }
     @media (max-width: 500px) {
       .shell {
         --safe-top: max(.12rem, env(safe-area-inset-top));
@@ -486,7 +489,7 @@
         <div class="curl-shadow"></div>
         <div class="curl-scene"></div>
       </div>
-      <a class="cover-shortcut" href="#visit" aria-label="교회 위치 바로가기" hidden></a>
+      <a class="cover-shortcut" href="https://www.hsdch.org/bbs/viewPage/8" aria-label="교회 위치 바로가기" hidden></a>
       <nav class="edges" aria-label="동화책 페이지 넘기기" hidden>
         <button type="button" class="corner corner--back" aria-label="이전 장"><span class="curl-paper" aria-hidden="true"></span></button>
         <button type="button" class="corner corner--next" aria-label="다음 장"><span class="curl-paper" aria-hidden="true"></span></button>
@@ -692,7 +695,7 @@
       audio.play().catch(() => {});
     }
 
-    function show(index, { record = true, sound = record, animate = true } = {}) {
+    function show(index, { record = true } = {}) {
       if (index < 0 || index >= pages.length || index === current) return;
       clearTimeout(introTimer);
       const lift = turn?.preview && index === 1 ? turn.progress() : 0;
@@ -710,7 +713,7 @@
       incoming.inert = false;
       incoming.hidden = false;
       outgoing.inert = true;
-      if (sound) playPaper();
+      if (record) playPaper();
       function settle(completed) {
         outgoing.hidden = true;
         if (needsFocus && (document.activeElement === focused || document.activeElement === document.body)) {
@@ -720,7 +723,7 @@
         if (completed) cueCorner(330);
       }
 
-      if (animate && !reducedMotion.matches) {
+      if (!reducedMotion.matches) {
         const sheet = forward ? outgoing : incoming;
         turn = animateCurl(sheet, lift ? 560 : 760, elapsed => {
           const movement = ease(elapsed);
@@ -747,12 +750,6 @@
 
     back.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
-    coverShortcut.addEventListener("click", event => {
-      event.stopPropagation();
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      show(pages.findIndex(page => "#" + page.id === coverShortcut.hash), { animate: false, sound: false });
-    });
     window.addEventListener("hashchange", () => {
       show(Math.max(0, pages.findIndex(page => "#" + page.id === location.hash)), { record: false });
     });
