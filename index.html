@@ -49,6 +49,7 @@
       padding: max(.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
         max(.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
     }
+    [data-ready] .shell { touch-action: pan-y pinch-zoom; }
     .bar {
       min-height: 2.75rem;
       display: flex;
@@ -107,7 +108,6 @@
       display: grid;
       grid-template-areas: "page";
       min-height: clamp(21rem, calc(100svh - 6.25rem), 38rem);
-      touch-action: pan-y pinch-zoom;
     }
     [data-ready] .page { grid-area: page; }
     .page {
@@ -419,7 +419,8 @@
   </div>
 
   <script>
-    const book = document.querySelector(".book");
+    const shell = document.querySelector(".shell");
+    const book = shell.querySelector(".book");
     const pages = [...book.querySelectorAll(".page")];
     const edges = book.querySelector(".edges");
     const back = edges.querySelector(".corner--back");
@@ -681,20 +682,19 @@
       event.preventDefault();
       show(current + (event.key === "ArrowRight" ? 1 : -1));
     });
-    book.addEventListener("click", event => {
+    shell.addEventListener("click", event => {
       if (performance.now() < suppressTapUntil || event.target.closest("a, button") || getSelection()?.type === "Range") return;
       const { left, width } = book.getBoundingClientRect();
       const position = (event.clientX - left) / width;
-      if (position >= .72) show(current + 1);
-      if (position <= .28) show(current - 1);
+      show(current + (position <= .28 ? -1 : 1));
     });
-    book.addEventListener("pointerdown", event => {
+    shell.addEventListener("pointerdown", event => {
       if (event.isPrimary && event.pointerType === "touch" && !event.target.closest("a, button")) {
         touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
       }
     });
-    book.addEventListener("pointercancel", () => { touchStart = undefined; });
-    book.addEventListener("pointerup", event => {
+    shell.addEventListener("pointercancel", () => { touchStart = undefined; });
+    shell.addEventListener("pointerup", event => {
       if (event.pointerId !== touchStart?.id) return;
       const dx = event.clientX - touchStart.x;
       const dy = event.clientY - touchStart.y;
