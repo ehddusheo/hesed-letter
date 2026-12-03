@@ -33,14 +33,27 @@
 
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
+    html { background-color: var(--desk); }
     body {
+      position: relative;
+      isolation: isolate;
       margin: 0;
-      background: radial-gradient(ellipse at 42% 6%, #e0edff82, transparent 67%),
-        radial-gradient(#587baa20 .55px, transparent .74px) 0 0 / 8px 8px, var(--desk);
+      background: radial-gradient(ellipse at 42% 6%, #e0edff82, transparent 67%), var(--desk);
       color: var(--ink);
       font: 1rem/1.55 var(--body);
       word-break: keep-all;
       overflow-wrap: anywhere;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background: url("paper-grain.webp") center / 25rem;
+      filter: grayscale(1) brightness(.54) contrast(3.5);
+      mix-blend-mode: overlay;
+      opacity: .68;
     }
     a { color: inherit; }
     :focus-visible { outline: 2px solid var(--letter-ink); outline-offset: 4px; }
@@ -168,6 +181,28 @@
     .visit::after { background-position: 79% 13%; }
     .signoff::after { background-position: 63% 71%; }
     .page.is-under-curl { visibility: hidden; }
+    .page-mark {
+      position: absolute;
+      display: block;
+      pointer-events: none;
+    }
+    .cover-glint {
+      top: 14%;
+      right: 18%;
+      width: 1.75rem;
+      height: 1.4rem;
+      background: radial-gradient(circle at 17% 75%, #bd8f52 1px, transparent 1.7px),
+        radial-gradient(circle at 89% 31%, #8ba3bd 1px, transparent 1.6px);
+      opacity: .74;
+      transform: rotate(-10deg);
+    }
+    .cover-glint::before {
+      content: "";
+      position: absolute;
+      inset: 1px 6px 6px;
+      background: #c89b54;
+      clip-path: polygon(51% 0, 61% 39%, 100% 52%, 62% 61%, 48% 100%, 39% 62%, 0 51%, 37% 42%);
+    }
     .curl-layer {
       position: absolute;
       inset: 0 var(--book-right) var(--book-bottom) 0;
@@ -321,16 +356,9 @@
       transform: rotate(-6deg);
     }
     .letter h2 { color: var(--book-ink); }
-    .letter-heart {
-      display: inline-block;
-      margin-left: .12rem;
-      color: #a97862;
-      font-size: .56em;
-      vertical-align: .44em;
-      transform: rotate(-13deg);
-    }
     .letter-copy {
       --line-height: 1.95rem;
+      position: relative;
       margin: 1rem 0 .85rem;
       padding-top: .02rem;
       background: repeating-linear-gradient(transparent 0 calc(var(--line-height) - 1px), #b79d6455 calc(var(--line-height) - 1px) var(--line-height));
@@ -339,8 +367,26 @@
     }
     .letter-copy p { margin: 0; }
     .letter-teaser { color: var(--letter-ink); font-weight: 700; }
+    .letter-flourish {
+      top: calc(100% + .75rem);
+      right: .65rem;
+      width: 2.4rem;
+      height: .75rem;
+      color: #8398ae;
+      transform: rotate(-10deg);
+    }
+    .letter-flourish::before, .letter-flourish::after {
+      content: "";
+      position: absolute;
+      height: .42rem;
+      border-top: .11rem solid;
+      border-radius: 60% 50% 0 0;
+    }
+    .letter-flourish::before { inset: 0 0 auto; }
+    .letter-flourish::after { inset: .28rem .08rem auto .65rem; opacity: .72; }
     .signoff { align-items: center; }
     .closing-note {
+      position: relative;
       display: grid;
       width: min(100%, 15rem);
       justify-items: start;
@@ -364,6 +410,31 @@
       width: 100%;
       height: auto;
       pointer-events: none;
+    }
+    .signoff-postmark {
+      left: 1.25rem;
+      bottom: .45rem;
+      width: 3rem;
+      height: 1.4rem;
+      color: #b29569;
+      opacity: .78;
+      transform: rotate(-12deg);
+    }
+    .signoff-postmark::before, .signoff-postmark::after {
+      content: "";
+      position: absolute;
+    }
+    .signoff-postmark::before {
+      inset: .04rem auto .04rem 0;
+      aspect-ratio: 1.08;
+      border: .085rem solid;
+      border-radius: 50% 48% 53% 46%;
+    }
+    .signoff-postmark::after {
+      inset: .4rem 0 auto 1rem;
+      height: .4rem;
+      border-block: .085rem solid;
+      border-radius: 60% 45% 43% 55%;
     }
     .visit { color: var(--book-ink); }
     .visit-heading {
@@ -391,6 +462,27 @@
       font-size: clamp(1.28rem, 5.1vw, 1.52rem);
       font-weight: 700;
       line-height: 1.32;
+    }
+    .visit-details { position: relative; }
+    .visit-trail {
+      top: calc(100% + 1.15rem);
+      left: 16%;
+      width: 3.2rem;
+      height: .8rem;
+      border-top: .11rem dashed #b58e57;
+      border-radius: 45% 65% 0 0;
+      opacity: .74;
+      transform: rotate(-10deg);
+    }
+    .visit-trail::after {
+      content: "";
+      position: absolute;
+      top: .18rem;
+      right: -.26rem;
+      width: .2rem;
+      height: .18rem;
+      border-radius: 50%;
+      background: #ba935b;
     }
     address {
       color: var(--muted);
@@ -495,6 +587,7 @@
         <span class="stack-leaf"></span><span class="stack-leaf"></span><span class="stack-leaf"></span>
       </div>
       <section class="page cover" id="cover" aria-labelledby="cover-title">
+        <span class="page-mark cover-glint" aria-hidden="true"></span>
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title"><a class="story-link cover-title-link" href="https://www.hsdch.org/bbs/bbsList/25">영어성경학교</a></h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
@@ -504,9 +597,10 @@
 
       <section class="page letter" id="letter" aria-labelledby="letter-title">
         <span class="tape" aria-hidden="true"></span>
-        <h2 id="letter-title">친구야, 안녕! <span class="letter-heart" aria-hidden="true">♡</span></h2>
+        <h2 id="letter-title">친구야, 안녕!</h2>
         <div class="letter-copy">
           <p>우리 같이 성경 읽을래?<br>영어로 차근차근 읽어 보자.<br>내 옆자리는 비워 둘게!<br><a class="story-link letter-teaser" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회" aria-label="오는 길은… 네이버 지도에서 보기">오는 길은…</a></p>
+          <span class="page-mark letter-flourish" aria-hidden="true"></span>
         </div>
       </section>
 
@@ -518,7 +612,7 @@
           </div>
           <img class="visit-illustration" src="church-path.webp" width="320" height="320" alt="">
         </div>
-        <div data-link-zone>
+        <div class="visit-details" data-link-zone>
           <address>
             <a class="visit-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">
               <span>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관</span>
@@ -531,16 +625,18 @@
               <span class="link-caption">예배 안내</span>
             </a>
           </p>
+          <span class="page-mark visit-trail" aria-hidden="true"></span>
         </div>
       </section>
 
       <section class="page signoff" id="signoff" aria-labelledby="signoff-title">
         <div class="closing-note">
           <span class="tape" aria-hidden="true"></span>
-          <h2 class="signature" id="signoff-title">헤세드 유초등부<br> 친구가 ♡</h2>
+          <h2 class="signature" id="signoff-title">헤세드 유초등부<br> 친구가</h2>
           <a class="story-link closing-envelope-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회" aria-label="편지봉투로 네이버 지도 열기">
             <img class="closing-envelope" src="envelope-heart.webp" width="320" height="320" alt="">
           </a>
+          <span class="page-mark signoff-postmark" aria-hidden="true"></span>
         </div>
       </section>
       <div class="curl-layer" aria-hidden="true" inert hidden>
