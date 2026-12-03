@@ -545,10 +545,11 @@
       const cover = pages[0];
       const letter = pages[1];
       letter.hidden = false;
-      turn = animateCurl(cover, 1420, elapsed => {
-        const lift = Math.min(1, elapsed / .41);
-        const settle = Math.min(1, Math.max(0, elapsed - .56) / .44);
-        return .345 * ease(lift) * (1 - ease(settle));
+      turn = animateCurl(cover, 2120, elapsed => {
+        const cycle = (elapsed * 2) % 1;
+        const lift = Math.min(1, cycle / .42);
+        const settle = Math.min(1, Math.max(0, cycle - .52) / .42);
+        return .25 * ease(lift) * (1 - ease(settle));
       }, completed => {
         letter.hidden = true;
         if (completed) cueCorner(220);
