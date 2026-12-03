@@ -16,12 +16,12 @@
       color-scheme: light;
       --desk: #afcaf2;
       --desk-ink: #344e73;
-      --paper: #fff8ec;
-      --book-ink: #73463b;
-      --book-accent: #8d4b42;
-      --paper-seam: #c78f7d;
-      --gutter: #b2775530;
-      --red: #a03d36;
+      --paper: #fff9e7;
+      --book-ink: #65502e;
+      --book-accent: #765a30;
+      --paper-seam: #bea26a;
+      --gutter: #ab8b4c2c;
+      --letter-ink: #805f2c;
       --ink: #342c24;
       --muted: #695c4c;
       --pen: "Gaegu", "Nanum Pen Script", "Apple SD Gothic Neo", sans-serif;
@@ -40,7 +40,7 @@
       overflow-wrap: anywhere;
     }
     a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--letter-ink); outline-offset: 4px; }
     .shell {
       display: flex;
       flex-direction: column;
@@ -75,32 +75,30 @@
     }
     .bar a:focus-visible { outline-color: var(--desk-ink); }
     .book {
-      --book-right: .9rem;
+      --book-right: .72rem;
+      --book-bottom: .44rem;
       --page-curve: .46rem .76rem .9rem .46rem;
       position: relative;
       isolation: isolate;
-      padding-right: var(--book-right);
-      border-radius: .46rem 1.24rem 1.28rem .46rem;
+      padding: 0 var(--book-right) var(--book-bottom) 0;
+      border-radius: .46rem .97rem 1.02rem .6rem;
       box-shadow: .2rem .42rem .62rem #385b9540, .5rem 1rem 1.65rem #5376af45;
     }
     .book::before {
       position: absolute;
-      inset: .23rem .07rem .24rem auto;
-      width: 1.24rem;
+      inset: .18rem .33rem .33rem .2rem;
       content: "";
-      border-radius: 0 .8rem .92rem 0;
-      clip-path: polygon(0 0, 100% .9%, 100% 99%, 0 100%);
-      background: repeating-linear-gradient(91deg, #be927a63 0 1px, transparent 1px 3.5px),
-        linear-gradient(90deg, #ebd5bd, #fff4e4 52%, #e6cab1);
+      border-radius: var(--page-curve);
+      background: linear-gradient(131deg, #fff6df 30%, #f0dfb6);
+      box-shadow: 1px 1px #cfb888, 2px 2px #faedce, 3px 3px #c9b17e, 4px 4px #f5e7c3;
       z-index: -1;
     }
     .book::after {
       position: absolute;
       content: "";
-      inset: .56rem 0 .04rem auto;
-      width: 1.1rem;
-      border-radius: 0 .82rem .96rem 0;
-      background: #c89782;
+      inset: .35rem .04rem 0 .16rem;
+      border-radius: var(--page-curve);
+      background: #d7bd87;
       pointer-events: none;
       z-index: -2;
     }
@@ -117,7 +115,7 @@
       justify-content: center;
       margin: 0;
       padding: clamp(1.2rem, 5.5vw, 2.3rem);
-      border: 1px solid #e8cdb9;
+      border: 1px solid #e6d5ad;
       border-radius: var(--page-curve);
       background: linear-gradient(90deg, var(--gutter), transparent 1.2rem), var(--paper);
     }
@@ -135,7 +133,7 @@
     .page.is-under-curl { visibility: hidden; }
     .curl-layer {
       position: absolute;
-      inset: 0 var(--book-right) 0 0;
+      inset: 0 var(--book-right) var(--book-bottom) 0;
       z-index: 2;
       overflow: hidden;
       pointer-events: none;
@@ -153,7 +151,7 @@
       top: 0;
       left: 0;
       width: 30%;
-      background: linear-gradient(90deg, #7b4f3a77, #9b6a4729 42%, transparent);
+      background: linear-gradient(90deg, #75572e77, #8d713f29 42%, transparent);
       transform-origin: top left;
     }
     .curl-strip {
@@ -181,14 +179,14 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: rgba(117, 77, 54, var(--shade, 0));
+      background: rgba(114, 88, 42, var(--shade, 0));
     }
     .curl-reverse { transform: rotateY(180deg); }
     .curl-back-paper {
       border-radius: var(--page-curve);
       background: radial-gradient(#93877c24 .42px, transparent .72px) 0 0 / 4px 6px,
         radial-gradient(#a1948530 .32px, transparent .58px) 2px 1px / 7px 5px,
-        linear-gradient(#f0dfce, #fff8ec 20%, #fff7e8 76%, #ecdac5);
+        linear-gradient(#efdfb9, #fff9e7 20%, #fff7df 76%, #ecdbb0);
     }
     .book.is-curling .edges { opacity: 0; }
     .turn-audio {
@@ -198,10 +196,10 @@
       text-align: center;
       align-items: center;
       color: var(--book-ink);
-      border-color: #e3b4a4;
+      border-color: #e4ca91;
       background:
         linear-gradient(90deg, var(--gutter), transparent 1.15rem),
-        radial-gradient(ellipse at 48% 40%, #fff0e2 24%, #f5cebf 100%);
+        radial-gradient(ellipse at 48% 40%, #fff6dd 24%, #f7e5b9 100%);
     }
     .cover::before, .visit::before {
       content: "";
@@ -214,7 +212,7 @@
     .greeting {
       width: max-content;
       margin: 0 auto .45rem;
-      color: var(--red);
+      color: var(--letter-ink);
       font: 700 1.45rem/1 var(--pen);
       transform: rotate(-4deg);
     }
@@ -237,7 +235,7 @@
       width: 4.5rem;
       height: 1rem;
       margin: .25rem 0 1.1rem .15rem;
-      background: repeating-linear-gradient(100deg, #e9ab928f 0 5px, #f8d5bda8 5px 9px);
+      background: repeating-linear-gradient(100deg, #dfbd758f 0 5px, #f6e6b4a8 5px 9px);
       clip-path: polygon(0 5%, 100% 0, 96% 18%, 99% 40%, 96% 61%, 100% 95%, 0 100%, 4% 74%, 0 45%, 3% 20%);
       transform: rotate(-6deg);
     }
@@ -246,19 +244,19 @@
       --line-height: 1.95rem;
       margin: 1rem 0 .85rem;
       padding-top: .02rem;
-      background: repeating-linear-gradient(transparent 0 calc(var(--line-height) - 1px), #c38e7255 calc(var(--line-height) - 1px) var(--line-height));
+      background: repeating-linear-gradient(transparent 0 calc(var(--line-height) - 1px), #b79d6455 calc(var(--line-height) - 1px) var(--line-height));
       font-size: clamp(1.0625rem, 4.68vw, 1.19rem);
       line-height: var(--line-height);
     }
     .letter-copy p { margin: 0; }
     .signature {
       margin: .2rem 0 0;
-      color: var(--red);
+      color: var(--letter-ink);
       font: 700 clamp(1.35rem, 5.4vw, 1.75rem)/1.18 var(--pen);
       transform: rotate(-2deg);
     }
     .visit {
-      background: linear-gradient(90deg, var(--gutter), transparent 1.2rem), #fdf0e2;
+      background: linear-gradient(90deg, var(--gutter), transparent 1.2rem), #fff3d9;
       color: var(--book-ink);
     }
     .visit h2 { margin: .08rem 0 .9rem; }
@@ -305,7 +303,7 @@
     }
     .edges {
       position: absolute;
-      inset: 0 var(--book-right) 0 0;
+      inset: 0 var(--book-right) var(--book-bottom) 0;
       pointer-events: none;
       z-index: 3;
     }
@@ -329,7 +327,7 @@
       position: absolute;
       inset: 4px;
       border-radius: 0 0 .73rem 0;
-      background: linear-gradient(136deg, #b07b6055 49%, #fffaf1 52%, #f4e3ce 68%, #e7c9b5);
+      background: linear-gradient(136deg, #a88b5355 49%, #fff9eb 52%, #f3e4bf 68%, #e5cf9a);
       clip-path: polygon(100% 0, 100% 100%, 0 100%);
       transform-origin: bottom right;
     }
