@@ -310,7 +310,7 @@
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
     }
-    .cover-shortcut::before { content: attr(aria-label); }
+    .cover-shortcut::before { content: '"' attr(aria-label) '"'; }
     .shortcut-label {
       display: none;
       left: 50%;
@@ -535,7 +535,7 @@
         <h1 id="cover-title"><a class="story-link cover-title-link crayon-text" href="https://www.hsdch.org/bbs/bbsList/25">영어성경학교</a></h1>
         <p class="cover-caption crayon-text">예수님 이야기를 영어로 읽어요.</p>
         <img class="art" src="invite-bible.webp" width="624" height="468" alt="별빛 아래 두 친구가 금빛 십자가가 그려진 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high">
-        <span class="shortcut-label crayon-text" aria-hidden="true">교회 위치 바로가기</span>
+        <span class="shortcut-label crayon-text" aria-hidden="true">"교회위치 바로가기"</span>
       </section>
 
       <section class="page letter" id="letter" aria-labelledby="letter-title">
@@ -585,7 +585,7 @@
         <div class="curl-scene"></div>
       </div>
       <div class="cover-shortcut-area" data-link-zone hidden>
-        <a class="cover-shortcut" href="https://www.hsdch.org/bbs/viewPage/8" aria-label="교회 위치 바로가기"></a>
+        <a class="cover-shortcut" href="https://www.hsdch.org/bbs/viewPage/8" aria-label="교회위치 바로가기"></a>
       </div>
       <nav class="edges" aria-label="동화책 페이지 넘기기" hidden>
         <button type="button" class="corner corner--back" aria-label="이전 장"></button>
