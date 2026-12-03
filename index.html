@@ -303,20 +303,14 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    .cover-art-link {
-      width: min(100%, 19.5rem, 39svh);
-      display: block;
-      margin: .8rem auto 0;
-    }
     .art {
       display: block;
-      width: 100%;
+      width: min(100%, 19.5rem, 39svh);
       height: auto;
+      margin: .8rem auto 0;
       mix-blend-mode: multiply;
     }
-    #cover.is-under-curl .cover-art-link { visibility: visible; }
     #cover.is-under-curl .cover-title-link { visibility: visible; color: transparent; }
-    #cover.is-under-curl .art { visibility: hidden; }
     .tape {
       display: block;
       width: 4.5rem;
@@ -365,7 +359,7 @@
       margin: -.82rem .55rem 0 0;
       transform: rotate(5deg);
     }
-    .closing-envelope, .visit-illustration {
+    .closing-envelope {
       display: block;
       width: 100%;
       height: auto;
@@ -383,9 +377,10 @@
       margin: 0 0 .5rem;
       font-size: clamp(2.075rem, 10.5vw, 3.4rem);
     }
-    .visit-illustration-link {
+    .visit-illustration {
       display: block;
       width: clamp(4rem, 22vw, 6rem);
+      height: auto;
       margin-right: .16rem;
       transform: rotate(4deg);
       transform-origin: 50% 70%;
@@ -466,7 +461,7 @@
       .page { padding-block: .92rem; }
       .cover { padding-bottom: 2.3rem; }
       h1, h2 { font-size: clamp(2.4rem, 9.5vw, 3.1rem); }
-      .cover-art-link { width: min(100%, 17rem, 34svh); }
+      .art { width: min(100%, 17rem, 34svh); }
       .tape { margin-bottom: .75rem; }
       .letter-copy { margin-top: .7rem; }
       .page-number { margin-top: .55rem; }
@@ -503,9 +498,7 @@
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title"><a class="story-link cover-title-link" href="https://www.hsdch.org/bbs/bbsList/25">영어성경학교</a></h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
-        <a class="story-link cover-art-link" href="https://www.hsdch.org/bbs/bbsList/25" aria-label="그림으로 헤세드교회 유초등부 열기">
-          <img class="art" src="invite-bible.webp" width="624" height="468" alt="별빛 아래 두 친구가 금빛 십자가가 그려진 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high">
-        </a>
+        <img class="art" src="invite-bible.webp" width="624" height="468" alt="별빛 아래 두 친구가 금빛 십자가가 그려진 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high">
         <span class="shortcut-label" aria-hidden="true">교회 위치 바로가기</span>
       </section>
 
@@ -523,9 +516,7 @@
             <h2 id="visit-title">여기서 만나!</h2>
             <p class="place" data-link-zone><a class="story-link" href="https://www.hsdch.org/">대전 헤세드교회</a></p>
           </div>
-          <a class="story-link visit-illustration-link" href="https://www.hsdch.org/" aria-label="교회 그림으로 헤세드교회 홈페이지 열기">
-            <img class="visit-illustration" src="church-path.webp" width="320" height="320" alt="">
-          </a>
+          <img class="visit-illustration" src="church-path.webp" width="320" height="320" alt="">
         </div>
         <div data-link-zone>
           <address>
@@ -588,6 +579,9 @@
     const curlScene = curlLayer.querySelector(".curl-scene");
     const curlShadow = curlLayer.querySelector(".curl-shadow");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (location.hash && performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      history.replaceState(history.state, "", location.pathname + location.search);
+    }
     let current = Math.max(0, pages.findIndex(page => "#" + page.id === location.hash));
     let turn;
     let touchStart;
