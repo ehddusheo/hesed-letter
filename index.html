@@ -184,24 +184,13 @@
     .page-mark {
       position: absolute;
       display: block;
+      height: auto;
       pointer-events: none;
     }
-    .cover-glint {
-      top: 14%;
-      right: 18%;
-      width: 1.75rem;
-      height: 1.4rem;
-      background: radial-gradient(circle at 17% 75%, #bd8f52 1px, transparent 1.7px),
-        radial-gradient(circle at 89% 31%, #8ba3bd 1px, transparent 1.6px);
-      opacity: .74;
-      transform: rotate(-10deg);
-    }
-    .cover-glint::before {
-      content: "";
-      position: absolute;
-      inset: 1px 6px 6px;
-      background: #c89b54;
-      clip-path: polygon(51% 0, 61% 39%, 100% 52%, 62% 61%, 48% 100%, 39% 62%, 0 51%, 37% 42%);
+    .cover-sparkles {
+      top: 13%;
+      right: 15%;
+      width: clamp(2rem, 10.5vw, 2.8rem);
     }
     .curl-layer {
       position: absolute;
@@ -358,7 +347,6 @@
     .letter h2 { color: var(--book-ink); }
     .letter-copy {
       --line-height: 1.95rem;
-      position: relative;
       margin: 1rem 0 .85rem;
       padding-top: .02rem;
       background: repeating-linear-gradient(transparent 0 calc(var(--line-height) - 1px), #b79d6455 calc(var(--line-height) - 1px) var(--line-height));
@@ -367,23 +355,11 @@
     }
     .letter-copy p { margin: 0; }
     .letter-teaser { color: var(--letter-ink); font-weight: 700; }
-    .letter-flourish {
-      top: calc(100% + .75rem);
-      right: .65rem;
-      width: 2.4rem;
-      height: .75rem;
-      color: #8398ae;
-      transform: rotate(-10deg);
+    .letter-heart {
+      top: 23%;
+      right: 14%;
+      width: clamp(2.4rem, 12vw, 3.2rem);
     }
-    .letter-flourish::before, .letter-flourish::after {
-      content: "";
-      position: absolute;
-      height: .42rem;
-      border-top: .11rem solid;
-      border-radius: 60% 50% 0 0;
-    }
-    .letter-flourish::before { inset: 0 0 auto; }
-    .letter-flourish::after { inset: .28rem .08rem auto .65rem; opacity: .72; }
     .signoff { align-items: center; }
     .closing-note {
       position: relative;
@@ -411,30 +387,10 @@
       height: auto;
       pointer-events: none;
     }
-    .signoff-postmark {
-      left: 1.25rem;
-      bottom: .45rem;
-      width: 3rem;
-      height: 1.4rem;
-      color: #b29569;
-      opacity: .78;
-      transform: rotate(-12deg);
-    }
-    .signoff-postmark::before, .signoff-postmark::after {
-      content: "";
-      position: absolute;
-    }
-    .signoff-postmark::before {
-      inset: .04rem auto .04rem 0;
-      aspect-ratio: 1.08;
-      border: .085rem solid;
-      border-radius: 50% 48% 53% 46%;
-    }
-    .signoff-postmark::after {
-      inset: .4rem 0 auto 1rem;
-      height: .4rem;
-      border-block: .085rem solid;
-      border-radius: 60% 45% 43% 55%;
+    .signoff-heart {
+      left: 1.65rem;
+      bottom: .75rem;
+      width: clamp(2rem, 10vw, 2.65rem);
     }
     .visit { color: var(--book-ink); }
     .visit-heading {
@@ -464,25 +420,10 @@
       line-height: 1.32;
     }
     .visit-details { position: relative; }
-    .visit-trail {
-      top: calc(100% + 1.15rem);
-      left: 16%;
-      width: 3.2rem;
-      height: .8rem;
-      border-top: .11rem dashed #b58e57;
-      border-radius: 45% 65% 0 0;
-      opacity: .74;
-      transform: rotate(-10deg);
-    }
-    .visit-trail::after {
-      content: "";
-      position: absolute;
-      top: .18rem;
-      right: -.26rem;
-      width: .2rem;
-      height: .18rem;
-      border-radius: 50%;
-      background: #ba935b;
+    .visit-sparkles {
+      top: calc(100% + .85rem);
+      left: 14%;
+      width: clamp(2.05rem, 10.2vw, 2.7rem);
     }
     address {
       color: var(--muted);
@@ -555,6 +496,7 @@
       h1, h2 { font-size: clamp(2.4rem, 9.5vw, 3.1rem); }
       .art { width: min(100%, 17rem, 34svh); }
       .tape { margin-bottom: .75rem; }
+      .letter-heart { top: 16%; }
       .letter-copy { margin-top: .7rem; }
       .page-number { margin-top: .55rem; }
     }
@@ -587,7 +529,7 @@
         <span class="stack-leaf"></span><span class="stack-leaf"></span><span class="stack-leaf"></span>
       </div>
       <section class="page cover" id="cover" aria-labelledby="cover-title">
-        <span class="page-mark cover-glint" aria-hidden="true"></span>
+        <img class="page-mark cover-sparkles" src="art/cover-sparkles.webp" width="160" height="146" alt="" aria-hidden="true">
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title"><a class="story-link cover-title-link" href="https://www.hsdch.org/bbs/bbsList/25">영어성경학교</a></h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
@@ -596,11 +538,11 @@
       </section>
 
       <section class="page letter" id="letter" aria-labelledby="letter-title">
+        <img class="page-mark letter-heart" src="art/letter-heart.webp" width="150" height="160" alt="" aria-hidden="true">
         <span class="tape" aria-hidden="true"></span>
         <h2 id="letter-title">친구야, 안녕!</h2>
         <div class="letter-copy">
           <p>우리 같이 성경 읽을래?<br>영어로 차근차근 읽어 보자.<br>내 옆자리는 비워 둘게!<br><a class="story-link letter-teaser" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회" aria-label="오는 길은… 네이버 지도에서 보기">오는 길은…</a></p>
-          <span class="page-mark letter-flourish" aria-hidden="true"></span>
         </div>
       </section>
 
@@ -625,7 +567,7 @@
               <span class="link-caption">예배 안내</span>
             </a>
           </p>
-          <span class="page-mark visit-trail" aria-hidden="true"></span>
+          <img class="page-mark visit-sparkles" src="art/visit-sparkles.webp" width="160" height="109" alt="" aria-hidden="true">
         </div>
       </section>
 
@@ -636,7 +578,7 @@
           <a class="story-link closing-envelope-link" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회" aria-label="편지봉투로 네이버 지도 열기">
             <img class="closing-envelope" src="envelope-heart.webp" width="320" height="320" alt="">
           </a>
-          <span class="page-mark signoff-postmark" aria-hidden="true"></span>
+          <img class="page-mark signoff-heart" src="art/signoff-heart.webp" width="160" height="104" alt="" aria-hidden="true">
         </div>
       </section>
       <div class="curl-layer" aria-hidden="true" inert hidden>
