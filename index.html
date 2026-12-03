@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#32483f">
+  <meta name="theme-color" content="#dcebf8">
   <meta name="description" content="예수님 이야기를 영어로 읽어요. 대전 헤세드교회 유초등부가 전하는 영어성경학교 초대장과 교회 위치 안내.">
   <meta property="og:title" content="영어성경학교 초대장 | 대전 헤세드교회">
   <meta property="og:description" content="친구가 보낸 작은 동화책. 한 장씩 넘겨 편지와 교회 오는 길을 만나 보세요.">
@@ -14,10 +14,10 @@
   <style>
     :root {
       color-scheme: light;
-      --desk: #32483f;
-      --desk-ink: #f7e9d0;
+      --desk: #dcebf8;
+      --desk-ink: #344e73;
       --paper: #fffaf0;
-      --green: #2f4f3d;
+      --blue: #37547b;
       --red: #a03d36;
       --ink: #342c24;
       --muted: #695c4c;
@@ -29,8 +29,8 @@
     [hidden] { display: none !important; }
     body {
       margin: 0;
-      background: radial-gradient(ellipse at 50% 8%, #6e887a55, transparent 73%),
-        radial-gradient(#e3cfac20 .5px, transparent .72px) 0 0 / 7px 7px, var(--desk);
+      background: radial-gradient(ellipse at 50% 5%, #f1f7ffc9, transparent 73%),
+        radial-gradient(#94aed12a .5px, transparent .72px) 0 0 / 7px 7px, var(--desk);
       color: var(--ink);
       font: 1rem/1.55 var(--body);
       word-break: keep-all;
@@ -67,42 +67,39 @@
       display: inline-flex;
       align-items: center;
       gap: .25rem;
-      text-decoration-color: #d5c4a8;
+      text-decoration-color: #8ca5c7;
       text-underline-offset: .22em;
     }
     .bar a:focus-visible { outline-color: var(--desk-ink); }
     .book {
-      --book-top: .42rem;
-      --book-right: .75rem;
-      --book-bottom: .44rem;
-      --book-spine: .76rem;
-      --page-curve: .34rem .88rem .9rem .36rem;
+      --book-right: .9rem;
+      --page-curve: .46rem .76rem .9rem .46rem;
       position: relative;
       isolation: isolate;
-      padding: var(--book-top) var(--book-right) var(--book-bottom) var(--book-spine);
-      background: repeating-linear-gradient(0deg, #ffe1c614 0 1px, transparent 1px 3px),
-        linear-gradient(90deg, #6d302f, #985248 .48rem, #6b3430 .75rem, #8c483e .95rem, #9d5347);
-      border-radius: .6rem 1.18rem 1.19rem .62rem;
-      box-shadow: inset 0 0 0 1px #c1806370, .15rem .32rem 0 #512b2a,
-        .48rem 1.1rem 1.8rem #142821a8;
+      padding-right: var(--book-right);
+      border-radius: .46rem 1.24rem 1.28rem .46rem;
+      box-shadow: .3rem .55rem .65rem #576e9b26, .48rem 1.1rem 1.7rem #6680a72b;
     }
     .book::before {
       position: absolute;
-      inset: var(--book-top) .3rem var(--book-bottom) auto;
-      width: .59rem;
+      inset: .23rem .07rem .24rem auto;
+      width: 1.24rem;
       content: "";
-      border-radius: 0 .88rem .9rem 0;
-      background: repeating-linear-gradient(90deg, #cbad81 0 1px, #f4e2bd 1px 3px);
+      border-radius: 0 .8rem .92rem 0;
+      clip-path: polygon(0 0, 100% .9%, 100% 99%, 0 100%);
+      background: repeating-linear-gradient(91deg, #9aacc966 0 1px, transparent 1px 3.5px),
+        linear-gradient(90deg, #dde5f0, #f9f9ff 52%, #d1dcef);
       z-index: -1;
     }
     .book::after {
       position: absolute;
       content: "";
-      inset: .48rem auto .5rem .37rem;
-      width: 1px;
-      background: #f1bb957d;
-      box-shadow: 1px 0 #50252190;
+      inset: .56rem 0 .04rem auto;
+      width: 1.1rem;
+      border-radius: 0 .82rem .96rem 0;
+      background: #adbedf;
       pointer-events: none;
+      z-index: -2;
     }
     [data-ready] .book {
       display: grid;
@@ -117,10 +114,9 @@
       justify-content: center;
       margin: 0;
       padding: clamp(1.2rem, 5.5vw, 2.3rem);
-      border: 1px solid #e0ccac;
-      border-left: 1px solid #b38c65;
+      border: 1px solid #d8ddea;
       border-radius: var(--page-curve);
-      background: linear-gradient(90deg, #bc925e35, transparent 1.2rem), var(--paper);
+      background: linear-gradient(90deg, #9aacc41f, transparent 1.2rem), var(--paper);
     }
     .page + .page { margin-top: .8rem; }
     [data-ready] .page + .page { margin-top: 0; }
@@ -136,7 +132,7 @@
     .page.is-under-curl { visibility: hidden; }
     .curl-layer {
       position: absolute;
-      inset: var(--book-top) var(--book-right) var(--book-bottom) var(--book-spine);
+      inset: 0 var(--book-right) 0 0;
       z-index: 2;
       overflow: hidden;
       pointer-events: none;
@@ -154,7 +150,7 @@
       top: 0;
       left: 0;
       width: 30%;
-      background: linear-gradient(90deg, #4c332189, #69503037 42%, transparent);
+      background: linear-gradient(90deg, #46587577, #677a9629 42%, transparent);
       transform-origin: top left;
     }
     .curl-strip {
@@ -182,14 +178,14 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      background: rgba(76, 52, 24, var(--shade, 0));
+      background: rgba(75, 92, 125, var(--shade, 0));
     }
     .curl-reverse { transform: rotateY(180deg); }
     .curl-back-paper {
       border-radius: var(--page-curve);
-      background: radial-gradient(#9866402c .42px, transparent .72px) 0 0 / 4px 6px,
-        radial-gradient(#a2825633 .32px, transparent .58px) 2px 1px / 7px 5px,
-        linear-gradient(#f7e6c5, #fff5dc 20%, #fff3d9 76%, #eed8af);
+      background: radial-gradient(#93877c24 .42px, transparent .72px) 0 0 / 4px 6px,
+        radial-gradient(#a1948530 .32px, transparent .58px) 2px 1px / 7px 5px,
+        linear-gradient(#efebdf, #fffaf0 20%, #fff9ed 76%, #ece6de);
     }
     .book.is-curling .edges { opacity: 0; }
     .turn-audio {
@@ -198,17 +194,17 @@
     .cover {
       text-align: center;
       align-items: center;
-      color: var(--green);
+      color: var(--blue);
       background:
-        linear-gradient(90deg, #7547312b, transparent 1.15rem),
-        radial-gradient(ellipse at 50% 40%, #fffaf0 40%, #f9edcf 100%);
+        linear-gradient(90deg, #869bb522, transparent 1.15rem),
+        radial-gradient(ellipse at 50% 40%, #fffaf0 40%, #fbf2df 100%);
     }
     .cover::before, .visit::before {
       content: "";
       position: absolute;
       inset: .68rem;
       pointer-events: none;
-      border: 1px dashed #b38d56a6;
+      border: 1px dashed #a9b7d0;
       border-radius: .48rem .7rem .7rem .48rem;
     }
     .greeting {
@@ -232,27 +228,26 @@
       margin: .8rem auto 0;
       mix-blend-mode: multiply;
     }
-    .letter { background: linear-gradient(90deg, #bc925e35, transparent 1.2rem), #fffbef; }
+    .letter { background: linear-gradient(90deg, #9aacc41f, transparent 1.2rem), #fffbef; }
     .tape {
       display: block;
       width: 4.5rem;
       height: 1rem;
       margin: .25rem 0 1.1rem .15rem;
-      background: repeating-linear-gradient(100deg, #e8ba78ad 0 5px, #f6d9a0a8 5px 9px);
+      background: repeating-linear-gradient(100deg, #b8cdf0a3 0 5px, #e0e9faa8 5px 9px);
       clip-path: polygon(0 5%, 100% 0, 96% 18%, 99% 40%, 96% 61%, 100% 95%, 0 100%, 4% 74%, 0 45%, 3% 20%);
       transform: rotate(-6deg);
     }
-    .letter h2 { color: var(--green); }
+    .letter h2 { color: var(--blue); }
     .letter-copy {
       --line-height: 1.95rem;
       margin: 1rem 0 .85rem;
       padding-top: .02rem;
-      background: repeating-linear-gradient(transparent 0 calc(var(--line-height) - 1px), #a1ad9249 calc(var(--line-height) - 1px) var(--line-height));
+      background: repeating-linear-gradient(transparent 0 calc(var(--line-height) - 1px), #9eaeca55 calc(var(--line-height) - 1px) var(--line-height));
       font-size: clamp(1.0625rem, 4.68vw, 1.19rem);
       line-height: var(--line-height);
     }
     .letter-copy p { margin: 0; }
-    .letter-copy p + p { margin-top: var(--line-height); }
     .signature {
       margin: .2rem 0 0;
       color: var(--red);
@@ -260,10 +255,10 @@
       transform: rotate(-2deg);
     }
     .visit {
-      background: linear-gradient(90deg, #7e82643c, transparent 1.2rem), #edf0df;
-      color: var(--green);
+      background: linear-gradient(90deg, #9aacc42c, transparent 1.2rem), #f0f3fd;
+      color: var(--blue);
     }
-    .visit::before { border-color: #809174a6; }
+    .visit::before { border-color: #99adce; }
     .visit h2 { margin: .08rem 0 .9rem; }
     .place {
       margin: 0 0 .38rem;
@@ -284,7 +279,7 @@
       padding: .43rem .75rem;
       border: 1px solid transparent;
       border-radius: .48rem .58rem .48rem .58rem;
-      background: var(--green);
+      background: var(--blue);
       color: var(--paper);
       font: 700 1rem/1.25 var(--body);
       text-align: center;
@@ -308,7 +303,7 @@
     }
     .edges {
       position: absolute;
-      inset: var(--book-top) var(--book-right) var(--book-bottom) var(--book-spine);
+      inset: 0 var(--book-right) 0 0;
       pointer-events: none;
       z-index: 3;
     }
@@ -332,7 +327,7 @@
       position: absolute;
       inset: 4px;
       border-radius: 0 0 .73rem 0;
-      background: linear-gradient(136deg, #b4956455 49%, #fff7e1 52%, #f4e4c5 68%, #e9c894);
+      background: linear-gradient(136deg, #8294b74d 49%, #fffaf1 52%, #f1ecdf 68%, #d8dfe9);
       clip-path: polygon(100% 0, 100% 100%, 0 100%);
       transform-origin: bottom right;
     }
@@ -373,8 +368,8 @@
 <body>
   <div class="shell">
     <header class="bar">
-      <span>헤세드교회 유초등부</span>
-      <a href="#visit" data-location>교회 위치 <span aria-hidden="true">›</span></a>
+      <a href="https://www.hsdch.org/">헤세드교회 유초등부</a>
+      <a href="https://www.hsdch.org/bbs/viewPage/8">교회 위치 <span aria-hidden="true">›</span></a>
     </header>
     <main class="book" aria-label="영어성경학교 초대장">
       <section class="page cover" id="cover" aria-labelledby="cover-title">
@@ -388,8 +383,7 @@
         <span class="tape" aria-hidden="true"></span>
         <h2 id="letter-title">친구야, 안녕!</h2>
         <div class="letter-copy">
-          <p>영어 성경을 펼치다가 네 생각이 났어.<br>나도 어려운 단어는 천천히 읽어.<br>우리 한 줄씩 같이 읽자.</p>
-          <p>내 옆자리 비워 둘게!</p>
+          <p>내 옆자리 비워 둘게!<br>오는 길은 다음 장에 적었어.</p>
         </div>
         <p class="signature">헤세드 유초등부 친구가 ♡</p>
       </section>
@@ -660,11 +654,6 @@
 
     back.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
-    document.querySelector("[data-location]").addEventListener("click", event => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      show(pages.length - 1);
-    });
     window.addEventListener("hashchange", () => {
       show(Math.max(0, pages.findIndex(page => "#" + page.id === location.hash)), false);
     });
