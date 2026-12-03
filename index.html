@@ -304,6 +304,23 @@
       margin: .8rem auto 0;
       mix-blend-mode: multiply;
     }
+    .page-accent {
+      position: absolute;
+      right: clamp(1.3rem, 5.5vw, 2.2rem);
+      bottom: clamp(1.2rem, 7svh, 3.65rem);
+      width: clamp(3.9rem, 20vw, 5.5rem);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .visit .page-accent { top: clamp(1.25rem, 9svh, 4.75rem); bottom: auto; }
+    .signoff .page-accent {
+      right: auto;
+      left: 50%;
+      bottom: clamp(1.15rem, 11svh, 5.5rem);
+      transform: translateX(-50%);
+    }
     .tape {
       display: block;
       width: 4.5rem;
@@ -410,6 +427,9 @@
       .cover { padding-bottom: 2.3rem; }
       h1, h2 { font-size: clamp(2.4rem, 9.5vw, 3.1rem); }
       .art { width: min(100%, 17rem, 34svh); }
+      .page-accent { width: 3.5rem; bottom: 1rem; }
+      .visit .page-accent { top: 1rem; }
+      .signoff .page-accent { bottom: 1.45rem; }
       .tape { margin-bottom: .75rem; }
       .letter-copy { margin-top: .7rem; }
       .visit h2 { margin-bottom: .55rem; }
@@ -457,9 +477,11 @@
         <div class="letter-copy">
           <p>우리 같이 성경 읽을래?<br>영어로 차근차근 읽어 보자.<br>내 옆자리는 비워 둘게!<br><span class="letter-teaser">오는 길은…</span></p>
         </div>
+        <img class="page-accent" src="letter-bible.webp" width="320" height="320" alt="">
       </section>
 
       <section class="page visit" id="visit" aria-labelledby="visit-title">
+        <img class="page-accent" src="church-path.webp" width="320" height="320" alt="">
         <h2 id="visit-title">여기서 만나!</h2>
         <div data-link-zone>
           <p class="place">대전 헤세드교회</p>
@@ -481,6 +503,7 @@
       <section class="page signoff" id="signoff" aria-labelledby="signoff-title">
         <span class="tape" aria-hidden="true"></span>
         <h2 class="signature" id="signoff-title">헤세드 유초등부<br> 친구가 ♡</h2>
+        <img class="page-accent" src="envelope-heart.webp" width="320" height="320" alt="">
       </section>
       <div class="curl-layer" aria-hidden="true" inert hidden>
         <div class="curl-shadow"></div>
