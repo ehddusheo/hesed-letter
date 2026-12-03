@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f5ebd6">
+  <meta name="theme-color" content="#f4ecdc">
   <meta name="description" content="너랑 같이 읽고 싶어. 대전 헤세드교회 유초등부가 전하는 영어성경학교 초대장과 교회 위치 안내.">
   <meta property="og:title" content="너랑 같이 읽고 싶어. | 헤세드교회 영어성경학교">
-  <meta property="og:description" content="친구에게 온 작은 편지. 초대장을 펼치고 대전 헤세드교회 오는 길을 확인해 보세요.">
+  <meta property="og:description" content="친구가 보낸 작은 동화책. 한 장씩 넘겨 편지와 교회 오는 길을 만나 보세요.">
   <title>너랑 같이 읽고 싶어. | 헤세드교회 영어성경학교</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,239 +14,418 @@
   <style>
     :root {
       color-scheme: light;
+      --cream: #f4ecdc;
       --paper: #fffaf0;
-      --desk: #f5ebd6;
-      --ink: #30281f;
-      --muted: #5e4d40;
-      --line: #dcc8a4;
-      --red: #9e322e;
-      --green: #284c3d;
-      --soft-green: #e6ede0;
-      --hand: "Gaegu", "Nanum Pen Script", "Apple SD Gothic Neo", sans-serif;
+      --green: #2f4f3d;
+      --red: #a03d36;
+      --ink: #342c24;
+      --muted: #695c4c;
+      --pen: "Gaegu", "Nanum Pen Script", "Apple SD Gothic Neo", sans-serif;
       --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
-      background: radial-gradient(#946b3a25 0.55px, transparent 0.65px) 0 0 / 8px 8px, var(--desk);
+      background: radial-gradient(ellipse at 50% 12%, #fff9edba, transparent 75%),
+        radial-gradient(#9d805d38 .6px, transparent .7px) 0 0 / 7px 7px, var(--cream);
       color: var(--ink);
-      font: 1rem/1.65 var(--body);
+      font: 1rem/1.55 var(--body);
       word-break: keep-all;
       overflow-wrap: anywhere;
     }
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid #885328; outline-offset: 4px; }
-    .skip {
-      position: fixed;
-      inset: 10px auto auto 10px;
-      z-index: 4;
-      transform: translateY(-150%);
-      background: var(--paper);
-      padding: .45rem .8rem;
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .shell {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(100%, 30rem);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: max(.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+        max(.75rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
     }
-    .skip:focus { transform: none; }
-    .frame { width: min(100% - 2.25rem, 62rem); margin-inline: auto; }
     .bar {
-      min-height: 4.2rem;
+      min-height: 2.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: .75rem;
-      padding-block: .45rem;
-    }
-    .sender {
-      font-size: .88rem;
-      font-weight: 700;
+      gap: .5rem;
+      margin-bottom: .45rem;
       color: var(--green);
+      font-size: .9rem;
+      font-weight: 700;
     }
-    .bar a, .official {
-      display: inline-flex;
+    .bar a {
       min-height: 44px;
+      padding-inline: .4rem;
+      display: inline-flex;
       align-items: center;
-      gap: .4rem;
-      text-decoration: underline;
-      text-underline-offset: .3em;
-      color: var(--green);
-      font-size: .88rem;
-      font-weight: 700;
+      gap: .25rem;
+      text-decoration-color: #8c9c80;
+      text-underline-offset: .22em;
     }
-    .cover {
+    .book {
       position: relative;
       isolation: isolate;
-      display: grid;
-      grid-template-columns: 1fr minmax(0, .98fr);
-      grid-template-areas: "copy art" "action art";
-      align-items: center;
-      column-gap: 1.4rem;
-      margin-block: .4rem 4rem;
-      padding: clamp(2rem, 6vw, 4.35rem);
-      border-radius: .9rem .55rem 1.1rem .65rem;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      box-shadow: 0 .45rem 0 #dfc69e, 0 1.2rem 2.1rem #6a4f2c21;
+      background: #354d3b;
+      border-radius: .75rem 1.25rem 1.2rem .75rem;
+      box-shadow: 0 1.15rem 1.9rem #573a2530, 0 .25rem 0 #263e31;
     }
-    .cover::before {
+    .book::before {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: .72rem;
+      content: "";
+      border-radius: 0 1.1rem 1.1rem 0;
+      background: repeating-linear-gradient(90deg, #e0c79c 0 2px, #f5e7c9 2px 4px);
+      z-index: -1;
+    }
+    [data-ready] .book {
+      display: grid;
+      grid-template-areas: "page";
+      min-height: clamp(21rem, calc(100svh - 8.25rem), 38rem);
+      padding-right: .56rem;
+      perspective: 850px;
+      touch-action: pan-y pinch-zoom;
+    }
+    [data-ready] .page { grid-area: page; }
+    .page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 0;
+      padding: clamp(1.2rem, 5.5vw, 2.3rem);
+      border: 1px solid #e0ccac;
+      border-left: 1px solid #b38c65;
+      border-radius: .7rem 1rem 1rem .7rem;
+      background: linear-gradient(90deg, #bc925e35, transparent 1.2rem), var(--paper);
+      backface-visibility: hidden;
+    }
+    .page + .page { margin-top: .8rem; }
+    [data-ready] .page + .page { margin-top: 0; }
+    .page.is-turning { z-index: 2; pointer-events: none; }
+    .cover {
+      text-align: center;
+      align-items: center;
+      color: var(--green);
+      background:
+        linear-gradient(90deg, #7547312b, transparent 1.15rem),
+        radial-gradient(ellipse at 50% 40%, #fffaf0 40%, #f9edcf 100%);
+    }
+    .cover::before, .visit::before {
       content: "";
       position: absolute;
-      inset: .6rem;
-      z-index: -1;
-      border: 1px dashed #cbab7e;
-      border-radius: .45rem;
+      inset: .68rem;
       pointer-events: none;
+      border: 1px dashed #b38d56a6;
+      border-radius: .48rem .7rem .7rem .48rem;
     }
-    .cover-copy { grid-area: copy; align-self: end; }
-    .activity {
-      margin: 0 0 .7rem;
-      font-size: .87rem;
-      font-weight: 700;
+    .kicker {
+      margin: 0 0 .55rem;
       color: var(--green);
+      font-size: .88rem;
+      font-weight: 700;
     }
     .greeting {
-      display: inline-block;
-      margin: 0 0 .25rem;
-      transform: rotate(-4deg);
-      font: 700 clamp(1.4rem, 3vw, 2.15rem)/1 var(--hand);
+      width: max-content;
+      margin: 0 auto .1rem;
       color: var(--red);
+      font: 700 1.45rem/1 var(--pen);
+      transform: rotate(-4deg);
     }
-    h1, h2, .signature { margin: 0; font: 700 2rem/1.04 var(--hand); }
-    h1 { font-size: clamp(3.25rem, 8.1vw, 6.45rem); letter-spacing: -.075em; }
+    h1, h2 {
+      margin: 0;
+      font: 700 clamp(2.75rem, 11vw, 4rem)/.98 var(--pen);
+      letter-spacing: -.058em;
+    }
     h1 span { display: block; }
-    h1 span + span { color: var(--green); }
+    h1 span + span { color: var(--ink); }
     .art {
-      display: block;
-      grid-area: art;
-      align-self: center;
-      width: 100%;
+      width: min(100%, 19.5rem, 39svh);
       height: auto;
+      display: block;
+      margin: .45rem auto 0;
       mix-blend-mode: multiply;
-      transform: rotate(2deg);
     }
-    .cover-action { grid-area: action; justify-self: start; align-self: start; margin-top: 1.45rem; }
-    .button {
-      min-height: 48px;
-      min-width: 44px;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: .65em;
-      padding: .65rem 1.15rem;
-      border: 2px solid transparent;
-      border-radius: .65rem .5rem .7rem .5rem;
-      background: var(--red);
-      color: #fffaf0;
+    .letter { background: linear-gradient(90deg, #bc925e35, transparent 1.2rem), #fffbef; }
+    .tape {
+      display: block;
+      width: 4.5rem;
+      height: 1rem;
+      margin: .25rem 0 1.1rem .15rem;
+      background: repeating-linear-gradient(100deg, #e8ba78ad 0 5px, #f6d9a0a8 5px 9px);
+      clip-path: polygon(0 5%, 100% 0, 96% 18%, 99% 40%, 96% 61%, 100% 95%, 0 100%, 4% 74%, 0 45%, 3% 20%);
+      transform: rotate(-6deg);
+    }
+    .letter h2 { color: var(--green); }
+    .letter-copy {
+      --line-height: 1.95rem;
+      margin: 1rem 0 .85rem;
+      padding-top: .02rem;
+      background: repeating-linear-gradient(transparent 0 calc(var(--line-height) - 1px), #a1ad9249 calc(var(--line-height) - 1px) var(--line-height));
+      font-size: clamp(1.0625rem, 4.68vw, 1.19rem);
+      line-height: var(--line-height);
+    }
+    .letter-copy p { margin: 0; }
+    .letter-copy p + p { margin-top: var(--line-height); }
+    .signature {
+      margin: .2rem 0 0;
+      color: var(--red);
+      font: 700 clamp(1.35rem, 5.4vw, 1.75rem)/1.18 var(--pen);
+      transform: rotate(-2deg);
+    }
+    .visit {
+      background: linear-gradient(90deg, #7e82643c, transparent 1.2rem), #edf0df;
+      color: var(--green);
+    }
+    .visit::before { border-color: #809174a6; }
+    .visit h2 { margin: .08rem 0 .9rem; }
+    .place {
+      margin: 0 0 .28rem;
+      color: var(--ink);
+      font-size: 1.2rem;
       font-weight: 700;
-      line-height: 1.3;
+    }
+    address {
+      color: var(--muted);
+      font-size: 1.02rem;
+      font-style: normal;
+      line-height: 1.55;
+    }
+    .time { margin: .75rem 0; font-size: 1rem; font-weight: 700; }
+    .map-button, .controls button {
+      min-height: 46px;
+      padding: .43rem .75rem;
+      border: 1px solid transparent;
+      border-radius: .48rem .58rem .48rem .58rem;
+      background: var(--green);
+      color: var(--paper);
+      font: 700 1rem/1.25 var(--body);
+      text-align: center;
+    }
+    .map-button {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      margin-top: .12rem;
       text-decoration: none;
     }
-    .button:hover { filter: brightness(.9); }
-    .column { width: min(100% - 2.4rem, 39rem); margin-inline: auto; }
-    section[id] { scroll-margin-top: 1.25rem; }
-    .letter {
-      position: relative;
-      margin-block: 0 3.25rem;
-      padding: 2rem clamp(1.6rem, 7vw, 3.5rem) 1.8rem;
-      border: 1px solid #e1caa4;
-      border-radius: .25rem .55rem .4rem .52rem;
-      background: repeating-linear-gradient(transparent 0, transparent 31px, #b9c6b547 31px, #b9c6b547 32px) 0 5px, #fff9ec;
-      box-shadow: 0 .6rem 1.5rem #6a4f2c1c;
+    .official {
+      min-height: 44px;
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      padding-inline: .25rem;
+      margin-left: -.25rem;
+      text-underline-offset: .22em;
+      font-size: .9rem;
     }
-    .letter::before {
-      content: "";
-      width: 6.7rem;
-      height: 1.6rem;
-      position: absolute;
-      left: calc(50% - 3.35rem);
-      top: -.8rem;
-      background: repeating-linear-gradient(90deg, #dfb685cb 0 6px, #f1d6aa99 6px 11px);
-      clip-path: polygon(1% 2%, 100% 0, 98% 22%, 100% 43%, 98% 74%, 100% 98%, 0 100%, 2% 80%, 0 55%, 2% 28%);
-      transform: rotate(-5deg);
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: .4rem;
+      margin-top: .85rem;
     }
-    h2 { font-size: clamp(2.45rem, 7vw, 3.7rem); letter-spacing: -.055em; }
-    .letter p { margin: .95rem 0; font-size: clamp(1.08rem, 2.8vw, 1.28rem); line-height: 2; }
-    .letter .signature { margin: 1.35rem 0 0; color: var(--red); font: 700 1.65rem/1.1 var(--hand); }
-    .visit {
-      border: 1px solid #aebda8;
-      border-radius: .8rem .45rem .8rem .5rem;
-      background: var(--soft-green);
-      padding: clamp(1.25rem, 5vw, 2.2rem);
-      box-shadow: .25rem .4rem 0 #c6d1bd;
+    .controls button { cursor: pointer; }
+    .controls .back {
+      min-width: 3.85rem;
+      justify-self: start;
+      background: transparent;
+      color: var(--green);
+      border-color: #7c8b70;
     }
-    .visit h2 { color: var(--green); }
-    .place {
-      margin: .8rem 0 0;
-      font-size: 1.22rem;
+    .controls .back[aria-disabled="true"] { opacity: .4; cursor: default; }
+    .controls .next { min-width: 6.4rem; justify-self: end; }
+    .page-number {
+      color: var(--muted);
+      font-size: .9rem;
       font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
-    address { font-style: normal; color: var(--muted); line-height: 1.6; margin-top: .25rem; }
-    .time { font-weight: 700; margin: .85rem 0 1.2rem; }
-    .visit .button { background: var(--green); }
-    .official { margin-top: .3rem; }
-    footer { margin-block: 2rem 2.5rem; text-align: center; color: var(--muted); font-size: .82rem; }
-    @media (max-width: 650px) {
-      body {
-        padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
-          env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-      }
-      .frame, .column { width: calc(100% - 2rem); }
-      .bar { min-height: 3.5rem; padding-block: .25rem; }
-      .bar a { padding-inline: .45rem; }
-      .cover {
-        grid-template-columns: 1fr;
-        grid-template-areas: "copy" "art" "action";
-        text-align: center;
-        padding: 1.35rem 1.1rem 1.2rem;
-        margin-block: .1rem 2.75rem;
-      }
-      h1 { font-size: clamp(2.7rem, 12.8vw, 4.3rem); }
-      .art {
-        width: min(82%, 17.5rem);
-        width: min(82%, 17.5rem, 35svh);
-        margin: .55rem auto .1rem;
-      }
-      .cover-action { justify-self: center; width: min(100%, 18rem); margin-top: .2rem; }
-      .button { min-height: 52px; }
-      .letter { padding: 1.55rem 1.2rem 1.4rem; margin-bottom: 2rem; }
-      .letter p { font-size: clamp(1.0625rem, 4.65vw, 1.25rem); line-height: 2rem; }
-      .visit { padding: 1.25rem 1.2rem 1rem; }
-      address, .time { font-size: 1.0625rem; }
-      .visit .button { width: 100%; }
-      .official { padding-inline: .25rem; }
+    .count { display: block; text-align: center; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-height: 570px) {
+      .bar { margin-bottom: .25rem; }
+      .page { padding-block: .92rem; }
+      h1, h2 { font-size: clamp(2.4rem, 9.5vw, 3.1rem); }
+      .art { width: min(100%, 17rem, 34svh); }
+      .tape { margin-bottom: .75rem; }
+      .letter-copy { margin-top: .7rem; }
+      .visit h2 { margin-bottom: .55rem; }
+      .time { margin-block: .55rem; }
+      .controls { margin-top: .65rem; }
+    }
   </style>
 </head>
 <body>
-  <a class="skip" href="#letter">편지로 바로가기</a>
-  <header class="bar frame">
-    <span class="sender">헤세드교회 유초등부</span>
-    <nav aria-label="초대장 바로가기"><a href="#visit">교회 위치 <span aria-hidden="true">↓</span></a></nav>
-  </header>
-  <main>
-    <section class="cover frame" aria-labelledby="invitation-title">
-      <div class="cover-copy">
-        <p class="activity">영어성경학교 초대장</p>
+  <div class="shell">
+    <header class="bar">
+      <span>헤세드교회 유초등부</span>
+      <a href="#visit" data-location>교회 위치 <span aria-hidden="true">›</span></a>
+    </header>
+    <main class="book" aria-label="영어성경학교 초대장">
+      <section class="page cover" id="cover" aria-labelledby="cover-title">
+        <p class="kicker">영어성경학교 초대장</p>
         <p class="greeting" lang="en">Dear friend,</p>
-        <h1 id="invitation-title"><span>너랑 같이</span> <span>읽고 싶어.</span></h1>
-      </div>
-      <img class="art" src="invite-crayon.webp" width="560" height="420" alt="별빛 아래 친구 두 명이 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high" decoding="async">
-      <a class="button cover-action" href="#letter">편지 펼치기 <span aria-hidden="true">↓</span></a>
-    </section>
-    <section id="letter" class="letter column" aria-labelledby="letter-title" tabindex="-1">
-      <h2 id="letter-title">친구야, 안녕!</h2>
-      <p>영어 성경을 펼치다가 네 생각이 났어.<br>나도 어려운 단어는 천천히 읽어.<br>우리 한 줄씩 같이 읽자.</p>
-      <p>내 옆자리 비워 둘게!</p>
-      <p class="signature">헤세드 유초등부 친구가 ♡</p>
-    </section>
-    <section id="visit" class="visit column" aria-labelledby="visit-title" tabindex="-1">
-      <h2 id="visit-title">여기서 만나!</h2>
-      <p class="place">대전 헤세드교회</p>
-      <address>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관</address>
-      <p class="time">유초등부 예배 · 주일 오전 11시</p>
-      <a class="button" href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%84%9C%EA%B5%AC%20%EC%98%A4%EB%9F%891%EA%B8%B8%2098%20%ED%97%A4%EC%84%B8%EB%93%9C%EA%B5%90%ED%9A%8C">네이버 지도에서 보기</a>
-      <br><a class="official" href="https://www.hsdch.org/bbs/viewPage/8">교회 공식 안내</a>
-    </section>
-  </main>
-  <footer class="column">대전 헤세드교회 유초등부</footer>
+        <h1 id="cover-title"><span>너랑 같이</span> <span>읽고 싶어.</span></h1>
+        <img class="art" src="invite-crayon.webp" width="560" height="420" alt="별빛 아래 두 친구가 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high">
+      </section>
+
+      <section class="page letter" id="letter" aria-labelledby="letter-title">
+        <span class="tape" aria-hidden="true"></span>
+        <h2 id="letter-title">친구야, 안녕!</h2>
+        <div class="letter-copy">
+          <p>영어 성경을 펼치다가 네 생각이 났어.<br>나도 어려운 단어는 천천히 읽어.<br>우리 한 줄씩 같이 읽자.</p>
+          <p>내 옆자리 비워 둘게!</p>
+        </div>
+        <p class="signature">헤세드 유초등부 친구가 ♡</p>
+      </section>
+
+      <section class="page visit" id="visit" aria-labelledby="visit-title">
+        <h2 id="visit-title">여기서 만나!</h2>
+        <p class="place">대전 헤세드교회</p>
+        <address>대전광역시 서구 오량1길 98<br>대전대신중·고등학교 백암관</address>
+        <p class="time">유초등부 예배 · 주일 오전 11시</p>
+        <a class="map-button" href="https://map.naver.com/p/search/대전%20서구%20오량1길%2098%20헤세드교회">네이버 지도에서 보기</a>
+        <a class="official" href="https://www.hsdch.org/bbs/viewPage/8">교회 공식 안내</a>
+      </section>
+    </main>
+
+    <nav class="controls" aria-label="동화책 페이지 넘기기" hidden>
+      <button type="button" class="back">‹ 이전</button>
+      <span class="page-number count" aria-hidden="true"></span>
+      <button type="button" class="next">편지 펼치기</button>
+    </nav>
+    <span class="sr-only" role="status"></span>
+  </div>
+
+  <script>
+    const book = document.querySelector(".book");
+    const pages = [...book.querySelectorAll(".page")];
+    const controls = document.querySelector(".controls");
+    const back = controls.querySelector(".back");
+    const next = controls.querySelector(".next");
+    const count = controls.querySelector(".count");
+    const announcement = document.querySelector('[role="status"]');
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const nextLabels = ["편지 펼치기 ›", "다음 장 ›", "표지로"];
+    let current = Math.max(0, pages.findIndex(page => "#" + page.id === location.hash));
+    let turn;
+    let touchStart;
+
+    function updateControls() {
+      back.setAttribute("aria-disabled", String(current === 0));
+      next.textContent = nextLabels[current];
+      count.textContent = (current + 1) + " / " + pages.length;
+    }
+
+    function animateTurn(outgoing, incoming, direction) {
+      const hinge = direction > 0 ? "left center" : "right center";
+      outgoing.classList.add("is-turning");
+      const fold = outgoing.animate([
+        { transform: "rotateY(0deg)", transformOrigin: hinge, opacity: 1 },
+        { transform: "rotateY(" + (direction * -74) + "deg)", transformOrigin: hinge, opacity: .65, offset: .64 },
+        { transform: "rotateY(" + (direction * -89) + "deg)", transformOrigin: hinge, opacity: 0 }
+      ], { duration: 380, easing: "cubic-bezier(.35,.04,.56,1)", fill: "forwards" });
+      const reveal = incoming.animate([
+        { transform: "translateX(" + (direction * 6) + "px)", filter: "brightness(.91)" },
+        { transform: "translateX(0)", filter: "brightness(1)" }
+      ], { duration: 380, easing: "ease-out" });
+      return () => {
+        outgoing.hidden = true;
+        outgoing.classList.remove("is-turning");
+        fold.cancel();
+        reveal.cancel();
+      };
+    }
+
+    function show(index, record = true) {
+      if (index < 0 || index >= pages.length || index === current) return;
+      if (turn) {
+        turn();
+        turn = undefined;
+      }
+      const outgoing = pages[current];
+      const incoming = pages[index];
+      const direction = Math.sign(index - current);
+      current = index;
+
+      if (outgoing.contains(document.activeElement)) next.focus({ preventScroll: true });
+      outgoing.inert = true;
+      incoming.inert = false;
+      incoming.hidden = false;
+      if (!reducedMotion.matches && typeof outgoing.animate === "function") {
+        const finish = animateTurn(outgoing, incoming, direction);
+        const timer = setTimeout(() => {
+          finish();
+          turn = undefined;
+        }, 400);
+        turn = () => {
+          clearTimeout(timer);
+          finish();
+        };
+      } else {
+        outgoing.hidden = true;
+      }
+
+      if (record) history.pushState(null, "", "#" + incoming.id);
+      updateControls();
+      announcement.textContent = (current + 1) + "장. " + incoming.querySelector("h1, h2").textContent.trim();
+    }
+
+    pages.forEach((page, index) => {
+      page.hidden = index !== current;
+      page.inert = index !== current;
+    });
+    controls.hidden = false;
+    document.body.setAttribute("data-ready", "");
+    updateControls();
+
+    back.addEventListener("click", () => show(current - 1));
+    next.addEventListener("click", () => show((current + 1) % pages.length));
+    document.querySelector("[data-location]").addEventListener("click", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      show(pages.length - 1);
+    });
+    window.addEventListener("hashchange", () => {
+      show(Math.max(0, pages.findIndex(page => "#" + page.id === location.hash)), false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    book.addEventListener("pointerdown", event => {
+      if (event.isPrimary && event.pointerType === "touch" && !event.target.closest("a, button")) {
+        touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      }
+    });
+    book.addEventListener("pointercancel", () => { touchStart = undefined; });
+    book.addEventListener("pointerup", event => {
+      if (event.pointerId !== touchStart?.id) return;
+      const dx = event.clientX - touchStart.x;
+      const dy = event.clientY - touchStart.y;
+      touchStart = undefined;
+      if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+    });
+  </script>
 </body>
 </html>
