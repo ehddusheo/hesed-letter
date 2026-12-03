@@ -297,13 +297,20 @@
     }
     .cover h1 { font-size: clamp(2.35rem, 12.4vw, 4rem); letter-spacing: -.055em; }
     .cover-caption { margin: .55rem 0 0; color: var(--ink); font-size: clamp(.98rem, 4.3vw, 1.12rem); }
-    .art {
+    .cover-art-link {
       width: min(100%, 19.5rem, 39svh);
-      height: auto;
       display: block;
       margin: .8rem auto 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
       mix-blend-mode: multiply;
     }
+    #cover.is-under-curl .cover-art-link { visibility: visible; }
+    #cover.is-under-curl .art { visibility: hidden; }
     .page-accent {
       position: absolute;
       right: clamp(1.3rem, 5.5vw, 2.2rem);
@@ -397,7 +404,7 @@
     .visit-link:hover, .visit-link:focus-visible { background: #f4ead8; }
     .book:has(.cover-shortcut:active) .shortcut-label { color: var(--ink); }
     .visit-link:active { background: #efe2cc; }
-    .bar a, .cover-shortcut, .visit-link { touch-action: manipulation; }
+    .bar a, .cover-shortcut, .cover-art-link, .visit-link { touch-action: manipulation; }
     .link-caption { flex-shrink: 0; color: var(--letter-ink); font-size: .75rem; font-weight: 700; }
     .edges {
       position: absolute;
@@ -443,7 +450,7 @@
       .page { padding-block: .92rem; }
       .cover { padding-bottom: 2.3rem; }
       h1, h2 { font-size: clamp(2.4rem, 9.5vw, 3.1rem); }
-      .art { width: min(100%, 17rem, 34svh); }
+      .cover-art-link { width: min(100%, 17rem, 34svh); }
       .page-accent { width: 3.5rem; bottom: 1rem; }
       .visit .page-accent { top: 1rem; }
       .tape { margin-bottom: .75rem; }
@@ -483,7 +490,9 @@
         <p class="greeting" lang="en">Dear friend,</p>
         <h1 id="cover-title">영어성경학교</h1>
         <p class="cover-caption">예수님 이야기를 영어로 읽어요.</p>
-        <img class="art" src="invite-bible.webp" width="624" height="468" alt="별빛 아래 두 친구가 금빛 십자가가 그려진 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high">
+        <a class="cover-art-link" href="https://www.hsdch.org/" aria-label="헤세드교회 홈페이지">
+          <img class="art" src="invite-bible.webp" width="624" height="468" alt="별빛 아래 두 친구가 금빛 십자가가 그려진 초록색 성경을 함께 읽는 크레파스 그림" fetchpriority="high">
+        </a>
         <span class="shortcut-label" aria-hidden="true">교회 위치 바로가기</span>
       </section>
 
